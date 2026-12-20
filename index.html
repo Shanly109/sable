@@ -304,23 +304,30 @@
     background: linear-gradient(135deg, #1c3148 0%, #325478 100%);
   }
 
-  .card-btn-pair {
-    width: 100%;
-    display: flex;
-    gap: 7px;
+  .capture-btn--twitter {
+    border-color: #1f7ab8;
+    background: linear-gradient(135deg, #0f3d5e 0%, #1a6fa8 55%, #1f87c9 100%);
   }
 
-  .card-btn-pair .js-capture-one {
-    flex: 1;
-    min-width: 0;
+  .card-gif-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
   }
 
   .capture-btn--gif-mini {
-    padding: 11px 13px;
-    flex-shrink: 0;
+    width: 100%;
+    padding: 9px 6px;
     border-color: #36587a;
     background: linear-gradient(135deg, #1c3148 0%, #325478 100%);
-    font-size: 12px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .capture-btn--gif-mini.is-twitter {
+    border-color: #1f7ab8;
+    background: linear-gradient(135deg, #0f3d5e 0%, #1b74b0 100%);
   }
 
   .capture-btn:hover:not(:disabled) {
@@ -2797,20 +2804,27 @@
           <input type="text" id="mk-filename" class="text-input" value="SABLE_AGENT_NAME_card.png">
         </div>
 
-        <div class="maker-btn-row">
-          <button id="mk-download-png-btn" class="capture-btn capture-btn--full" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-              <circle cx="12" cy="13" r="4"></circle>
-            </svg>
-            <span id="mk-download-label">PNG로 저장</span>
-          </button>
+        <button id="mk-download-png-btn" class="capture-btn capture-btn--full" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <span id="mk-download-label">PNG로 저장</span>
+        </button>
 
-          <button id="mk-download-gif-btn" class="capture-btn capture-btn--full capture-btn--gif" type="button">
+        <div class="maker-btn-row">
+          <button id="mk-download-gif-btn" class="capture-btn capture-btn--full capture-btn--gif" type="button" title="원본 3배율(가로 1080px) 최고해상도 GIF">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
-            <span id="mk-download-gif-label">GIF로 저장</span>
+            <span id="mk-download-gif-label">원본 GIF (1080)</span>
+          </button>
+
+          <button id="mk-download-gif-tw-btn" class="capture-btn capture-btn--full capture-btn--twitter" type="button" title="트위터(X) 업로드 한계 내 최대 해상도(세로 최대 1550px · 15MB 미만 자동 보장) 고화질 GIF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span id="mk-download-gif-tw-label">트위터 고화질 GIF</span>
           </button>
         </div>
 
@@ -3341,7 +3355,7 @@
     const count = pixelIndices.length;
     if (count === 0) return [[0, 0, 0]];
 
-    let step = Math.max(1, Math.floor(count / 52000));
+    let step = Math.max(1, Math.floor(count / 140000));
     while (step > 1 && (step % 2 === 0 || step % 3 === 0 || step % 5 === 0)) {
       step++;
     }
@@ -3372,7 +3386,7 @@
       const score =
         maxSpan === 0
           ? 0
-          : Math.pow(arr.length, 0.36) * (maxSpan * 1.5 + rSpan + gSpan + bSpan);
+          : Math.pow(arr.length, 0.28) * (maxSpan * 1.55 + rSpan + gSpan + bSpan);
       return { arr, axis, maxSpan, score };
     }
 
@@ -3425,41 +3439,15 @@
     return palette.length > 0 ? palette : [[0, 0, 0]];
   }
 
-  function buildPaletteLut15(palette) {
-    const lut = new Int16Array(32768);
-    const pLen = palette.length;
-    for (let r5 = 0; r5 < 32; r5++) {
-      const r = (r5 << 3) | (r5 >> 2);
-      for (let g5 = 0; g5 < 32; g5++) {
-        const g = (g5 << 3) | (g5 >> 2);
-        for (let b5 = 0; b5 < 32; b5++) {
-          const b = (b5 << 3) | (b5 >> 2);
-          let best = 0;
-          let bestD = 1e9;
-          for (let k = 0; k < pLen; k++) {
-            const dr = r - palette[k][0];
-            const dg = g - palette[k][1];
-            const db = b - palette[k][2];
-            const d = dr * dr + dg * dg + db * db;
-            if (d < bestD) {
-              bestD = d;
-              best = k;
-            }
-          }
-          lut[(r5 << 10) | (g5 << 5) | b5] = best;
-        }
-      }
-    }
-    return lut;
-  }
-
-  function ditherActivePixelsSierraLite(rgba, width, height, activeMask, palette, lut) {
+  function ditherActivePixelsSierraLite(rgba, width, height, activeMask, palette) {
     const total = width * height;
     const indexed = new Uint8Array(total);
     const errR = new Float32Array(width * 2);
     const errG = new Float32Array(width * 2);
     const errB = new Float32Array(width * 2);
     const pLen = palette.length;
+    const cacheKeys = new Int32Array(65536).fill(-1);
+    const cacheVals = new Uint8Array(65536);
 
     for (let y = 0; y < height; y++) {
       const curRow = (y & 1) * width;
@@ -3484,11 +3472,14 @@
         const g = Math.max(0, Math.min(255, Math.round(g0 + errG[curRow + x])));
         const b = Math.max(0, Math.min(255, Math.round(b0 + errB[curRow + x])));
 
-        let best = lut[((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)];
-        let c = palette[best];
-        let bestD = (r - c[0]) * (r - c[0]) + (g - c[1]) * (g - c[1]) + (b - c[2]) * (b - c[2]);
-
-        if (bestD > 9) {
+        const rgbKey = (r << 16) | (g << 8) | b;
+        const hSlot = (Math.imul(rgbKey, 2654435761) >>> 16) & 65535;
+        let best;
+        if (cacheKeys[hSlot] === rgbKey) {
+          best = cacheVals[hSlot];
+        } else {
+          best = 0;
+          let bestD = 1e9;
           for (let k = 0; k < pLen; k++) {
             const pk = palette[k];
             const dr = r - pk[0];
@@ -3504,32 +3495,43 @@
               best = k;
             }
           }
-          c = palette[best];
+          cacheKeys[hSlot] = rgbKey;
+          cacheVals[hSlot] = best;
         }
 
+        const c = palette[best];
         indexed[p] = best + 1;
 
         const rawDiffSq =
           (r0 - c[0]) * (r0 - c[0]) + (g0 - c[1]) * (g0 - c[1]) + (b0 - c[2]) * (b0 - c[2]);
-        if (rawDiffSq > 6) {
-          const er = Math.max(-24, Math.min(24, (r - c[0]) * 0.78));
-          const eg = Math.max(-24, Math.min(24, (g - c[1]) * 0.78));
-          const eb = Math.max(-24, Math.min(24, (b - c[2]) * 0.78));
+        if (rawDiffSq > 4) {
+          const er = Math.max(-20, Math.min(20, (r - c[0]) * 0.76));
+          const eg = Math.max(-20, Math.min(20, (g - c[1]) * 0.76));
+          const eb = Math.max(-20, Math.min(20, (b - c[2]) * 0.76));
           if (x + 1 < width && activeMask[p + 1]) {
-            errR[curRow + x + 1] += er * 0.5;
-            errG[curRow + x + 1] += eg * 0.5;
-            errB[curRow + x + 1] += eb * 0.5;
+            const n1 = (p + 1) * 4;
+            if (Math.abs(r0 - rgba[n1]) + Math.abs(g0 - rgba[n1 + 1]) + Math.abs(b0 - rgba[n1 + 2]) <= 48) {
+              errR[curRow + x + 1] += er * 0.5;
+              errG[curRow + x + 1] += eg * 0.5;
+              errB[curRow + x + 1] += eb * 0.5;
+            }
           }
           if (y + 1 < height) {
             if (x > 0 && activeMask[p + width - 1]) {
-              errR[nxtRow + x - 1] += er * 0.25;
-              errG[nxtRow + x - 1] += eg * 0.25;
-              errB[nxtRow + x - 1] += eb * 0.25;
+              const n2 = (p + width - 1) * 4;
+              if (Math.abs(r0 - rgba[n2]) + Math.abs(g0 - rgba[n2 + 1]) + Math.abs(b0 - rgba[n2 + 2]) <= 48) {
+                errR[nxtRow + x - 1] += er * 0.25;
+                errG[nxtRow + x - 1] += eg * 0.25;
+                errB[nxtRow + x - 1] += eb * 0.25;
+              }
             }
             if (activeMask[p + width]) {
-              errR[nxtRow + x] += er * 0.25;
-              errG[nxtRow + x] += eg * 0.25;
-              errB[nxtRow + x] += eb * 0.25;
+              const n3 = (p + width) * 4;
+              if (Math.abs(r0 - rgba[n3]) + Math.abs(g0 - rgba[n3 + 1]) + Math.abs(b0 - rgba[n3 + 2]) <= 48) {
+                errR[nxtRow + x] += er * 0.25;
+                errG[nxtRow + x] += eg * 0.25;
+                errB[nxtRow + x] += eb * 0.25;
+              }
             }
           }
         }
@@ -3705,6 +3707,8 @@
     canvas.width = pixelWidth;
     canvas.height = pixelHeight;
     const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.clearRect(0, 0, pixelWidth, pixelHeight);
     ctx.save();
     traceRoundedRect(ctx, 0, 0, pixelWidth, pixelHeight, radii);
@@ -3715,7 +3719,7 @@
     return ctx.getImageData(0, 0, pixelWidth, pixelHeight).data;
   }
 
-  async function renderCardToGifBlob(card, onProgress) {
+  async function renderCardToGifBlob(card, onProgress, options = {}) {
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
     }
@@ -3733,9 +3737,26 @@
     const cardHeight = rect.height;
     const computed = window.getComputedStyle(card);
     const bodyComputed = window.getComputedStyle(document.body);
-    const pixelWidth = Math.round(cardWidth * GIF_EXPORT_SCALE);
-    const pixelHeight = Math.round(cardHeight * GIF_EXPORT_SCALE);
-    const radii = getCornerRadii(computed, GIF_EXPORT_SCALE);
+    const toEven = (n) => Math.max(2, Math.round(n / 2) * 2);
+    const isTwitterMax = Boolean(options.twitterMax);
+    const TWITTER_MAX_WIDTH = 840;
+    const TWITTER_MAX_HEIGHT = 1550;
+    const TWITTER_MAX_PIXELS = 1300000;
+    const TWITTER_MAX_BYTES = Math.floor(14.5 * 1024 * 1024);
+
+    let initialWidth;
+    if (isTwitterMax) {
+      const twScale = Math.min(
+        TWITTER_MAX_WIDTH / cardWidth,
+        TWITTER_MAX_HEIGHT / cardHeight,
+        Math.sqrt(TWITTER_MAX_PIXELS / (cardWidth * cardHeight))
+      );
+      initialWidth = toEven(Math.floor(cardWidth * twScale));
+    } else {
+      const targetWidth = Number(options.targetWidth) > 0 ? Math.round(Number(options.targetWidth)) : 0;
+      initialWidth = toEven(targetWidth > 0 ? targetWidth : Math.round(cardWidth * GIF_EXPORT_SCALE));
+    }
+
     const defsBlock = embeddedFontCss
       ? `<defs><style type="text/css"><![CDATA[\n${embeddedFontCss}\n]]></style></defs>`
       : '';
@@ -3748,15 +3769,18 @@
       })
       .filter(Boolean);
 
-    let timeline = [{ elapsedMs: 0, delayMs: 100 }];
+    let baseTimeline = [
+      { elapsedMs: 0, delayMs: 500 },
+      { elapsedMs: 500, delayMs: 500 }
+    ];
     if (activeTracks.length > 0) {
       const primary = activeTracks.reduce((best, cur) =>
         cur.frames.length > best.frames.length ? cur : best
       );
-      timeline = [];
+      baseTimeline = [];
       let elapsed = 0;
       for (const fr of primary.frames) {
-        timeline.push({ elapsedMs: elapsed, delayMs: fr.delayMs });
+        baseTimeline.push({ elapsedMs: elapsed, delayMs: fr.delayMs });
         elapsed += fr.delayMs;
       }
     }
@@ -3785,119 +3809,170 @@
       img.setAttribute('src', staticDataUrls[idx]);
     });
 
-    const gif = GIFEncoder();
-    const totalFrames = timeline.length;
-    const totalPixels = pixelWidth * pixelHeight;
-    let prevRgba = null;
+    async function encodeAtWidth(pixelWidth, timeline) {
+      const effectiveScale = pixelWidth / cardWidth;
+      const pixelHeight = toEven(cardHeight * effectiveScale);
+      const radii = getCornerRadii(computed, effectiveScale);
+      const gif = GIFEncoder();
+      const totalFrames = timeline.length;
+      const totalPixels = pixelWidth * pixelHeight;
+      let prevRgba = null;
+      let gctColorDepth = 8;
 
-    for (let f = 0; f < totalFrames; f++) {
-      if (typeof onProgress === 'function') {
-        onProgress(f + 1, totalFrames);
-      }
-      await sleep(0);
-
-      const frameClone = baseClone.cloneNode(true);
-      if (activeTracks.length > 0) {
-        const frameImgs = Array.from(frameClone.querySelectorAll('img'));
-        const tMs = timeline[f].elapsedMs;
-        for (const tr of activeTracks) {
-          if (frameImgs[tr.imgIndex]) {
-            frameImgs[tr.imgIndex].setAttribute('src', pickFrameAtTime(tr, tMs));
-          }
+      for (let f = 0; f < totalFrames; f++) {
+        if (typeof onProgress === 'function') {
+          onProgress(f + 1, totalFrames);
         }
-      }
+        await sleep(0);
 
-      const rgba = await renderSvgFrameToRgba(
-        frameClone,
-        cardWidth,
-        cardHeight,
-        pixelWidth,
-        pixelHeight,
-        radii,
-        defsBlock,
-        computed,
-        bodyComputed
-      );
-
-      for (let i = 0; i < rgba.length; i += 4) {
-        if (rgba[i + 3] < 128) {
-          rgba[i] = 0;
-          rgba[i + 1] = 0;
-          rgba[i + 2] = 0;
-          rgba[i + 3] = 0;
-        } else {
-          rgba[i + 3] = 255;
-        }
-      }
-
-      const activeMask = new Uint8Array(totalPixels);
-      const activeList = [];
-
-      if (f === 0 || !prevRgba) {
-        for (let p = 0; p < totalPixels; p++) {
-          if (rgba[p * 4 + 3] === 255) {
-            activeMask[p] = 1;
-            activeList.push(p);
-          }
-        }
-        prevRgba = new Uint8ClampedArray(rgba);
-      } else {
-        for (let p = 0; p < totalPixels; p++) {
-          const o = p * 4;
-          if (rgba[o + 3] === 255) {
-            const diff =
-              Math.abs(rgba[o] - prevRgba[o]) +
-              Math.abs(rgba[o + 1] - prevRgba[o + 1]) +
-              Math.abs(rgba[o + 2] - prevRgba[o + 2]);
-            if (diff > 2 || prevRgba[o + 3] !== 255) {
-              activeMask[p] = 1;
-              activeList.push(p);
-              prevRgba[o] = rgba[o];
-              prevRgba[o + 1] = rgba[o + 1];
-              prevRgba[o + 2] = rgba[o + 2];
-              prevRgba[o + 3] = 255;
+        const frameClone = baseClone.cloneNode(true);
+        if (activeTracks.length > 0) {
+          const frameImgs = Array.from(frameClone.querySelectorAll('img'));
+          const tMs = timeline[f].elapsedMs;
+          for (const tr of activeTracks) {
+            if (frameImgs[tr.imgIndex]) {
+              frameImgs[tr.imgIndex].setAttribute('src', pickFrameAtTime(tr, tMs));
             }
           }
         }
-      }
 
-      if (activeList.length === 0) {
-        const keepIndexed = new Uint8Array(totalPixels);
-        gif.writeFrame(keepIndexed, pixelWidth, pixelHeight, {
-          palette: [[0, 0, 0], [0, 0, 0]],
+        const rgba = await renderSvgFrameToRgba(
+          frameClone,
+          cardWidth,
+          cardHeight,
+          pixelWidth,
+          pixelHeight,
+          radii,
+          defsBlock,
+          computed,
+          bodyComputed
+        );
+
+        for (let i = 0; i < rgba.length; i += 4) {
+          if (rgba[i + 3] < 128) {
+            rgba[i] = 0;
+            rgba[i + 1] = 0;
+            rgba[i + 2] = 0;
+            rgba[i + 3] = 0;
+          } else {
+            rgba[i + 3] = 255;
+          }
+        }
+
+        const activeMask = new Uint8Array(totalPixels);
+        const activeList = [];
+
+        if (f === 0 || !prevRgba) {
+          for (let p = 0; p < totalPixels; p++) {
+            if (rgba[p * 4 + 3] === 255) {
+              activeMask[p] = 1;
+              activeList.push(p);
+            }
+          }
+          prevRgba = new Uint8ClampedArray(rgba);
+        } else {
+          for (let p = 0; p < totalPixels; p++) {
+            const o = p * 4;
+            if (rgba[o + 3] === 255) {
+              const dr = Math.abs(rgba[o] - prevRgba[o]);
+              const dg = Math.abs(rgba[o + 1] - prevRgba[o + 1]);
+              const db = Math.abs(rgba[o + 2] - prevRgba[o + 2]);
+              const maxCh = Math.max(dr, dg, db);
+              if ((maxCh > 2 && dr + dg + db > 5) || prevRgba[o + 3] !== 255) {
+                activeMask[p] = 1;
+                activeList.push(p);
+                prevRgba[o] = rgba[o];
+                prevRgba[o + 1] = rgba[o + 1];
+                prevRgba[o + 2] = rgba[o + 2];
+                prevRgba[o + 3] = 255;
+              }
+            }
+          }
+        }
+
+        if (activeList.length === 0) {
+          const keepIndexed = new Uint8Array(totalPixels);
+          if (f === 0) {
+            gif.writeFrame(keepIndexed, pixelWidth, pixelHeight, {
+              palette: [[0, 0, 0], [0, 0, 0]],
+              colorDepth: 2,
+              delay: timeline[f].delayMs,
+              repeat: 0,
+              transparent: true,
+              transparentIndex: 0,
+              dispose: 1
+            });
+            gctColorDepth = 2;
+          } else {
+            gif.writeFrame(keepIndexed, pixelWidth, pixelHeight, {
+              colorDepth: gctColorDepth,
+              delay: timeline[f].delayMs,
+              transparent: true,
+              transparentIndex: 0,
+              dispose: 1
+            });
+          }
+          continue;
+        }
+
+        const opaquePalette = quantizeRgb888FromPixelList(rgba, activeList, 255);
+        const indexed = ditherActivePixelsSierraLite(
+          rgba,
+          pixelWidth,
+          pixelHeight,
+          activeMask,
+          opaquePalette
+        );
+        const fullPalette = [[0, 0, 0], ...opaquePalette];
+        const palDepth = Math.max(2, Math.ceil(Math.log2(Math.max(2, fullPalette.length))));
+        if (f === 0) {
+          gctColorDepth = palDepth;
+        }
+
+        gif.writeFrame(indexed, pixelWidth, pixelHeight, {
+          palette: fullPalette,
+          colorDepth: palDepth,
           delay: timeline[f].delayMs,
           repeat: 0,
           transparent: true,
           transparentIndex: 0,
           dispose: 1
         });
-        continue;
       }
 
-      const opaquePalette = quantizeRgb888FromPixelList(rgba, activeList, 255);
-      const lut = buildPaletteLut15(opaquePalette);
-      const indexed = ditherActivePixelsSierraLite(
-        rgba,
-        pixelWidth,
-        pixelHeight,
-        activeMask,
-        opaquePalette,
-        lut
-      );
-      const fullPalette = [[0, 0, 0], ...opaquePalette];
-
-      gif.writeFrame(indexed, pixelWidth, pixelHeight, {
-        palette: fullPalette,
-        delay: timeline[f].delayMs,
-        repeat: 0,
-        transparent: true,
-        transparentIndex: 0,
-        dispose: 1
-      });
+      gif.finish();
+      return { bytes: gif.bytes(), pixelWidth, pixelHeight };
     }
 
-    gif.finish();
-    return new Blob([gif.bytes()], { type: 'image/gif' });
+    let result = await encodeAtWidth(initialWidth, baseTimeline);
+    if (isTwitterMax && result.bytes.length > TWITTER_MAX_BYTES) {
+      const shrinkRatio = Math.min(0.88, Math.sqrt((TWITTER_MAX_BYTES * 0.92) / result.bytes.length));
+      const fallbackWidth = Math.max(480, toEven(Math.floor(initialWidth * shrinkRatio)));
+      let fallbackTimeline = baseTimeline;
+      if (baseTimeline.length > 48) {
+        const step = baseTimeline.length / 48;
+        fallbackTimeline = [];
+        let accD = 0;
+        let nextIdx = 0;
+        for (let i = 0; i < baseTimeline.length; i++) {
+          accD += baseTimeline[i].delayMs;
+          if (i >= Math.floor(nextIdx)) {
+            fallbackTimeline.push({ elapsedMs: baseTimeline[i].elapsedMs, delayMs: accD });
+            accD = 0;
+            nextIdx += step;
+          }
+        }
+        if (fallbackTimeline.length > 0 && accD > 0) {
+          fallbackTimeline[fallbackTimeline.length - 1].delayMs += accD;
+        }
+      }
+      result = await encodeAtWidth(fallbackWidth, fallbackTimeline);
+    }
+
+    const outBlob = new Blob([result.bytes], { type: 'image/gif' });
+    outBlob.gifWidth = result.pixelWidth;
+    outBlob.gifHeight = result.pixelHeight;
+    return outBlob;
   }
 
   function downloadBlob(blob, filename) {
@@ -3939,33 +4014,44 @@
     }
   }
 
-  async function captureCardItemGif(item, gifBtnEl) {
+  async function captureCardItemGif(item, gifBtnEl, gifOptions = {}) {
     const cardEl = item.querySelector('.capture-card');
-    const pngBtnEl = item.querySelector('.js-capture-one');
+    const allBtns = Array.from(item.querySelectorAll('.capture-controls button'));
     const statusEl = item.querySelector('.js-card-status');
     const rawFilename = item.dataset.filename || 'SABLE_card.png';
-    const gifFilename = rawFilename.replace(/\.(png|gif)$/i, '') + '.gif';
+    const baseName = rawFilename.replace(/\.(png|gif)$/i, '');
+    const isTw = Boolean(gifOptions.twitterMax);
+    const targetWidth = Number(gifOptions.targetWidth) || 0;
+    const suffix = isTw ? '_twitter' : (targetWidth > 0 ? `_${targetWidth}` : '');
+    const gifFilename = `${baseName}${suffix}.gif`;
 
-    gifBtnEl.disabled = true;
-    if (pngBtnEl) pngBtnEl.disabled = true;
+    allBtns.forEach((b) => { b.disabled = true; });
     const origText = gifBtnEl.textContent;
     setElStatus(statusEl, 'GIF 프레임 준비 중...');
 
     try {
-      const gifBlob = await renderCardToGifBlob(cardEl, (cur, tot) => {
-        gifBtnEl.textContent = `${cur}/${tot}`;
-        setElStatus(statusEl, `GIF 인코딩 중... (${cur}/${tot} 프레임)`);
-      });
+      const gifBlob = await renderCardToGifBlob(
+        cardEl,
+        (cur, tot) => {
+          gifBtnEl.textContent = `${cur}/${tot}`;
+          const modeLabel = isTw ? ' (트위터 최대화질)' : (targetWidth > 0 ? ` (${targetWidth}px)` : '');
+          setElStatus(statusEl, `GIF${modeLabel} 인코딩 중... (${cur}/${tot})`);
+        },
+        gifOptions
+      );
       downloadBlob(gifBlob, gifFilename);
-      setElStatus(statusEl, `GIF 저장 완료 (${gifFilename})`);
+      const sizeMb = (gifBlob.size / (1024 * 1024)).toFixed(2);
+      const dimInfo = gifBlob.gifWidth ? ` · ${gifBlob.gifWidth}×${gifBlob.gifHeight}px · ${sizeMb}MB` : '';
+      setElStatus(statusEl, `GIF 저장 완료 (${gifFilename}${dimInfo})`);
       return true;
     } catch (err) {
       console.error(err);
       setElStatus(statusEl, 'GIF 저장 실패: ' + (err && err.message ? err.message : '알 수 없는 오류'), true);
       return false;
     } finally {
-      gifBtnEl.disabled = false;
-      if (pngBtnEl && !isBatchRunning) pngBtnEl.disabled = false;
+      if (!isBatchRunning) {
+        allBtns.forEach((b) => { b.disabled = false; });
+      }
       gifBtnEl.textContent = origText;
     }
   }
@@ -3983,24 +4069,36 @@
       });
 
       const controlsEl = item.querySelector('.capture-controls');
-      if (controlsEl && !controlsEl.querySelector('.js-capture-gif')) {
-        const pair = document.createElement('div');
-        pair.className = 'card-btn-pair';
-        btnEl.classList.remove('capture-btn--full');
-        controlsEl.insertBefore(pair, btnEl);
-        pair.appendChild(btnEl);
+      if (controlsEl && !controlsEl.querySelector('.card-gif-row')) {
+        const gifRow = document.createElement('div');
+        gifRow.className = 'card-gif-row';
 
         const gifBtn = document.createElement('button');
         gifBtn.type = 'button';
         gifBtn.className = 'capture-btn capture-btn--gif-mini js-capture-gif';
-        gifBtn.title = '모서리 투명 GIF로 저장 (움직이는 테이프 등 애니메이션 유지)';
-        gifBtn.textContent = 'GIF';
+        gifBtn.title = '원본 3배율(가로 1080px) 최고해상도 GIF';
+        gifBtn.textContent = '원본 GIF (1080)';
         gifBtn.addEventListener('click', () => {
           if (!isBatchRunning) {
-            captureCardItemGif(item, gifBtn);
+            captureCardItemGif(item, gifBtn, { targetWidth: 0 });
           }
         });
-        pair.appendChild(gifBtn);
+        gifRow.appendChild(gifBtn);
+
+        const twBtn = document.createElement('button');
+        twBtn.type = 'button';
+        twBtn.className = 'capture-btn capture-btn--gif-mini is-twitter js-capture-gif-tw';
+        twBtn.title = '트위터(X) 업로드 가능 최대 해상도(세로 최대 1550px · 15MB 미만) 고화질 GIF';
+        twBtn.textContent = '트위터 고화질 GIF';
+        twBtn.addEventListener('click', () => {
+          if (!isBatchRunning) {
+            captureCardItemGif(item, twBtn, { twitterMax: true });
+          }
+        });
+        gifRow.appendChild(twBtn);
+
+        const statusEl = controlsEl.querySelector('.js-card-status');
+        controlsEl.insertBefore(gifRow, statusEl || null);
       }
     }
   }
@@ -4469,6 +4567,7 @@
         verifiedColor: '#f8e7e7',
         identityColor: '#cba4a4',
         reticleColor: '#d7a1a1',
+        reticleDotColor: '#e1b0b0',
         nameColor: '#f2eded',
         deptBg: 'linear-gradient(90deg,#782c30,#401a1e)',
         deptColor: '#f8e7e7',
@@ -4585,12 +4684,20 @@
 
     let sideOverlayHtml = '';
     if (st.sideStyle === 'reticle') {
-      const labelLines = escapeHtml(st.noLabel).replace(/\n/g, '<br>');
+      const rawNoLabel = String(st.noLabel || '');
+      const labelLines = rawNoLabel.includes('\n')
+        ? escapeHtml(rawNoLabel).replace(/\n/g, '<br>')
+        : rawNoLabel.includes('/')
+          ? rawNoLabel.split('/').map((s) => escapeHtml(s.trim())).join('<br>')
+          : /^subject\s+file$/i.test(rawNoLabel.trim())
+            ? 'SUBJECT<br>FILE'
+            : escapeHtml(rawNoLabel);
+      const dotColor = pal.reticleDotColor || pal.reticleColor;
       sideOverlayHtml =
-        `<div style="position:absolute;top:${st.hazard ? '76px' : '44px'};right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">` +
+        `<div style="position:absolute;top:${st.hazard ? '70px' : '38px'};right:0;width:23%;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">` +
         `<div style="width:47px;height:47px;border:1px solid ${pal.reticleColor};border-radius:50%;position:relative;box-sizing:border-box;flex-shrink:0;">` +
         `<div style="position:absolute;top:50%;left:50%;width:25px;height:25px;border:1px solid ${pal.reticleColor};border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box;"></div>` +
-        `<div style="position:absolute;top:50%;left:50%;width:7px;height:7px;background:${pal.reticleColor};border-radius:50%;transform:translate(-50%,-50%);"></div>` +
+        `<div style="position:absolute;top:50%;left:50%;width:7px;height:7px;background:${dotColor};border-radius:50%;transform:translate(-50%,-50%);"></div>` +
         `<div style="position:absolute;top:50%;left:50%;width:59px;height:1px;background:${pal.reticleColor};transform:translate(-50%,-50%);"></div>` +
         `<div style="position:absolute;top:50%;left:50%;width:1px;height:59px;background:${pal.reticleColor};transform:translate(-50%,-50%);"></div>` +
         `</div>` +
@@ -4794,6 +4901,8 @@
   const filenameEl = document.getElementById('mk-filename');
   const downloadPngBtn = document.getElementById('mk-download-png-btn');
   const downloadLabelEl = document.getElementById('mk-download-label');
+  const downloadGifTwBtn = document.getElementById('mk-download-gif-tw-btn');
+  const downloadGifTwLabelEl = document.getElementById('mk-download-gif-tw-label');
   const downloadGifBtn = document.getElementById('mk-download-gif-btn');
   const downloadGifLabelEl = document.getElementById('mk-download-gif-label');
   const copyHtmlBtn = document.getElementById('mk-copy-html-btn');
@@ -5129,6 +5238,9 @@
   });
 
   resetPresetBtn.addEventListener('click', () => {
+    if (!window.confirm('현재 입력한 내용과 설정을 모두 지우고 양식 기본값으로 초기화할까요?')) {
+      return;
+    }
     applyThemeTemplate(makerState.theme);
     setElStatus(exportStatusEl, '양식 기본값으로 초기화되었습니다.');
   });
@@ -5532,6 +5644,12 @@
   });
 
   /* Maker Export Actions */
+  function setMakerExportButtonsDisabled(disabled) {
+    downloadPngBtn.disabled = disabled;
+    if (downloadGifTwBtn) downloadGifTwBtn.disabled = disabled;
+    if (downloadGifBtn) downloadGifBtn.disabled = disabled;
+  }
+
   downloadPngBtn.addEventListener('click', async () => {
     const liveCard = makerMountEl.querySelector('.capture-card');
     if (!liveCard) return;
@@ -5539,8 +5657,7 @@
     let outName = filenameEl.value.trim() || makeSafeFilename(makerState.filePrefix, makerState.charName);
     outName = outName.replace(/\.(png|gif)$/i, '') + '.png';
 
-    downloadPngBtn.disabled = true;
-    if (downloadGifBtn) downloadGifBtn.disabled = true;
+    setMakerExportButtonsDisabled(true);
     downloadLabelEl.textContent = 'PNG 생성 중...';
     setElStatus(exportStatusEl, '');
 
@@ -5556,45 +5673,65 @@
         true
       );
     } finally {
-      downloadPngBtn.disabled = false;
-      if (downloadGifBtn) downloadGifBtn.disabled = false;
+      setMakerExportButtonsDisabled(false);
       downloadLabelEl.textContent = 'PNG로 저장';
     }
   });
 
+  async function runMakerGifExport(gifOptions, labelEl, defaultLabelText) {
+    const liveCard = makerMountEl.querySelector('.capture-card');
+    if (!liveCard) return;
+
+    let baseName = (filenameEl.value.trim() || makeSafeFilename(makerState.filePrefix, makerState.charName))
+      .replace(/\.(png|gif)$/i, '');
+    const isTw = Boolean(gifOptions.twitterMax);
+    const targetWidth = Number(gifOptions.targetWidth) || 0;
+    const suffix = isTw ? '_twitter' : (targetWidth > 0 ? `_${targetWidth}` : '');
+    const outName = `${baseName}${suffix}.gif`;
+
+    setMakerExportButtonsDisabled(true);
+    if (labelEl) labelEl.textContent = '준비 중...';
+    setElStatus(exportStatusEl, 'GIF 프레임 분석 중...');
+
+    try {
+      const gifBlob = await renderCardToGifBlob(
+        liveCard,
+        (cur, tot) => {
+          if (labelEl) labelEl.textContent = `${cur}/${tot}`;
+          const modeLabel = isTw
+            ? ' (트위터 최대화질)'
+            : (targetWidth > 0 ? ` (가로 ${targetWidth}px)` : ' (원본 1080px)');
+          setElStatus(exportStatusEl, `고화질 GIF${modeLabel} 인코딩 중... (${cur}/${tot} 프레임)`);
+        },
+        gifOptions
+      );
+      downloadBlob(gifBlob, outName);
+      const sizeMb = (gifBlob.size / (1024 * 1024)).toFixed(2);
+      const dimInfo = gifBlob.gifWidth ? ` · ${gifBlob.gifWidth}×${gifBlob.gifHeight}px · ${sizeMb}MB` : '';
+      setElStatus(exportStatusEl, `GIF 저장 완료 (${outName}${dimInfo})`);
+    } catch (err) {
+      console.error(err);
+      setElStatus(
+        exportStatusEl,
+        'GIF 저장 실패: ' + (err && err.message ? err.message : '이미지 CORS 또는 인코딩 오류'),
+        true
+      );
+    } finally {
+      setMakerExportButtonsDisabled(false);
+      if (labelEl) labelEl.textContent = defaultLabelText;
+    }
+  }
+
+  if (downloadGifTwBtn) {
+    downloadGifTwBtn.addEventListener('click', () =>
+      runMakerGifExport({ twitterMax: true }, downloadGifTwLabelEl, '트위터 고화질 GIF')
+    );
+  }
+
   if (downloadGifBtn) {
-    downloadGifBtn.addEventListener('click', async () => {
-      const liveCard = makerMountEl.querySelector('.capture-card');
-      if (!liveCard) return;
-
-      let outName = filenameEl.value.trim() || makeSafeFilename(makerState.filePrefix, makerState.charName);
-      outName = outName.replace(/\.(png|gif)$/i, '') + '.gif';
-
-      downloadGifBtn.disabled = true;
-      downloadPngBtn.disabled = true;
-      downloadGifLabelEl.textContent = '준비 중...';
-      setElStatus(exportStatusEl, 'GIF 프레임 분석 중...');
-
-      try {
-        const gifBlob = await renderCardToGifBlob(liveCard, (cur, tot) => {
-          downloadGifLabelEl.textContent = `GIF (${cur}/${tot})`;
-          setElStatus(exportStatusEl, `움직이는 GIF 인코딩 중... (${cur}/${tot} 프레임)`);
-        });
-        downloadBlob(gifBlob, outName);
-        setElStatus(exportStatusEl, `GIF 저장 완료 (${outName})`);
-      } catch (err) {
-        console.error(err);
-        setElStatus(
-          exportStatusEl,
-          'GIF 저장 실패: ' + (err && err.message ? err.message : '이미지 CORS 또는 인코딩 오류'),
-          true
-        );
-      } finally {
-        downloadGifBtn.disabled = false;
-        downloadPngBtn.disabled = false;
-        downloadGifLabelEl.textContent = 'GIF로 저장';
-      }
-    });
+    downloadGifBtn.addEventListener('click', () =>
+      runMakerGifExport({ targetWidth: 0 }, downloadGifLabelEl, '원본 GIF (1080)')
+    );
   }
 
   copyHtmlBtn.addEventListener('click', async () => {
