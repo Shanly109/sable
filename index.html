@@ -1,0 +1,4848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.A.B.L.E - Agent Identification Cards &amp; DIY Maker</title>
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Noto+Serif+JP:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+  body {
+    box-sizing: border-box;
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #e9eff4;
+    color: #17384e;
+    font-family: 'Pretendard', 'Noto Sans KR', 'Noto Sans JP', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .top-nav,
+  .toolbar,
+  .capture-controls,
+  .panel-card,
+  .maker-preview-header,
+  .maker-export-box {
+    line-height: 1.4;
+  }
+
+  .top-nav {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1136px;
+    margin-bottom: 20px;
+    padding: 6px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #c5d6e2;
+    box-shadow: 0 4px 16px rgba(16, 44, 66, 0.08);
+    display: flex;
+    gap: 6px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #4b6b82;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .tab-btn:hover:not(.is-active) {
+    background: rgba(220, 234, 244, 0.55);
+    color: #173e58;
+  }
+
+  .tab-btn.is-active {
+    background: linear-gradient(135deg, #173e58 0%, #265f85 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(23, 62, 88, 0.24);
+  }
+
+  .tab-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .tab-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(23, 62, 88, 0.1);
+    color: inherit;
+  }
+
+  .tab-btn.is-active .tab-pill {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  .tab-panel {
+    width: 100%;
+    max-width: 1136px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tab-panel.is-active {
+    display: flex;
+  }
+
+  .top-nav {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1136px;
+    margin-bottom: 20px;
+    padding: 6px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #c5d6e2;
+    box-shadow: 0 4px 16px rgba(16, 44, 66, 0.08);
+    display: flex;
+    gap: 6px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #4b6b82;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .tab-btn:hover:not(.is-active) {
+    background: rgba(220, 234, 244, 0.55);
+    color: #173e58;
+  }
+
+  .tab-btn.is-active {
+    background: linear-gradient(135deg, #173e58 0%, #265f85 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(23, 62, 88, 0.24);
+  }
+
+  .tab-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .tab-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(23, 62, 88, 0.1);
+    color: inherit;
+  }
+
+  .tab-btn.is-active .tab-pill {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  .tab-panel {
+    width: 100%;
+    max-width: 1136px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tab-panel.is-active {
+    display: flex;
+  }
+
+  .toolbar {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1136px;
+    margin-bottom: 28px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid #c5d6e2;
+    box-shadow: 0 4px 16px rgba(16, 44, 66, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .toolbar-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-title {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #173e58;
+  }
+
+  .toolbar-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #dceaf4;
+    color: #235477;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: #466982;
+  }
+
+  .toolbar-status.is-error {
+    color: #b43232;
+  }
+
+  .cards-grid {
+    width: 100%;
+    max-width: 1136px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 360px));
+    justify-content: center;
+    align-items: start;
+    gap: 32px 28px;
+  }
+
+  .card-item {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .capture-controls {
+    width: 100%;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .capture-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid #2b678f;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #173e58 0%, #265f85 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 44, 66, 0.2);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  }
+
+  .capture-btn--full {
+    width: 100%;
+  }
+
+  .capture-btn--all {
+    padding: 9px 16px;
+    font-size: 12px;
+    background: linear-gradient(135deg, #102c42 0%, #1d5174 100%);
+  }
+
+  .capture-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 6px 18px rgba(16, 44, 66, 0.26);
+    transform: translateY(-1px);
+  }
+
+  .capture-btn:active:not(:disabled) {
+    transform: translateY(0);
+    filter: brightness(0.98);
+  }
+
+  .capture-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .capture-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .capture-status {
+    min-height: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #466982;
+    text-align: center;
+  }
+
+  .capture-status.is-error {
+    color: #b43232;
+  }
+
+  /* ==================== DIY MAKER STYLES ==================== */
+  .maker-layout {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .maker-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .maker-preview-col {
+      order: -1;
+      position: static !important;
+    }
+  }
+
+  .maker-form-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .maker-preview-col {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px 16px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #c5d6e2;
+    box-shadow: 0 6px 22px rgba(16, 44, 66, 0.08);
+    box-sizing: border-box;
+  }
+
+  .maker-preview-col.is-dark-stage {
+    background: #13161b;
+    border-color: #2d333d;
+  }
+
+  .maker-preview-header {
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .maker-preview-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #315d7b;
+  }
+
+  .maker-preview-col.is-dark-stage .maker-preview-title {
+    color: #b7c6d4;
+  }
+
+  .stage-bg-toggle {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #b7cad8;
+    background: #ffffff;
+    color: #235477;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .maker-preview-col.is-dark-stage .stage-bg-toggle {
+    background: #222730;
+    border-color: #424a57;
+    color: #dce7f2;
+  }
+
+  .maker-card-mount {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .maker-export-box {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .maker-preview-col.is-dark-stage .capture-status:not(.is-error) {
+    color: #a9c1d6;
+  }
+
+  .maker-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .secondary-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border: 1px solid #b5c9d7;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #173e58;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .secondary-btn:hover {
+    background: #f0f6fa;
+    border-color: #88a9c0;
+  }
+
+  .secondary-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .panel-card {
+    box-sizing: border-box;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #c5d6e2;
+    box-shadow: 0 3px 12px rgba(16, 44, 66, 0.05);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dfeaf1;
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #173e58;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .panel-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: #173e58;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .theme-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .theme-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .theme-choice {
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 2px solid #d1dfe9;
+    background: #f8fbfd;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+
+  .theme-choice:hover {
+    border-color: #8eb2ca;
+  }
+
+  .theme-choice.is-selected {
+    border-color: #1d5b84;
+    background: #eaf3f9;
+  }
+
+  .theme-choice-swatch {
+    display: block;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .theme-choice-name {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #17384e;
+  }
+
+  .theme-choice-desc {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: #627f94;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field--full {
+    grid-column: 1 / -1;
+  }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #355c78;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .field-val {
+    font-weight: 700;
+    color: #5b7b92;
+  }
+
+  .text-input,
+  .select-input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid #bfd1de;
+    background: #ffffff;
+    color: #17384e;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .text-input:focus,
+  .select-input:focus {
+    border-color: #266792;
+    box-shadow: 0 0 0 3px rgba(38, 103, 146, 0.14);
+  }
+
+  .range-input {
+    width: 100%;
+    accent-color: #1f5c84;
+    cursor: pointer;
+  }
+
+  .dropzone {
+    border: 2px dashed #abc3d4;
+    border-radius: 10px;
+    padding: 14px;
+    background: #f5f9fc;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .dropzone:hover,
+  .dropzone.is-dragover {
+    border-color: #266792;
+    background: #eaf3f9;
+  }
+
+  .dropzone-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1d4e6e;
+  }
+
+  .dropzone-sub {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #6b879b;
+  }
+
+  .check-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #244b66;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .check-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #1f5c84;
+    cursor: pointer;
+  }
+
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .color-picker {
+    width: 40px;
+    height: 34px;
+    padding: 2px;
+    border-radius: 7px;
+    border: 1px solid #bfd1de;
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  .color-swatches {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .swatch-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 1px rgba(23, 56, 78, 0.25);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .rows-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .row-edit-item {
+    display: grid;
+    grid-template-columns: 22px 104px minmax(0, 1fr) auto auto;
+    gap: 6px;
+    align-items: center;
+    padding: 8px;
+    border-radius: 9px;
+    background: #f4f8fb;
+    border: 1px solid #d7e4ed;
+    transition: border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease;
+  }
+
+  .row-edit-item.is-dragging-row {
+    opacity: 0.45;
+  }
+
+  .row-edit-item.is-drop-target {
+    border-color: #1f5c84;
+    background: #e6f0f8;
+  }
+
+  .row-drag-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 30px;
+    color: #7c97ab;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: grab;
+    user-select: none;
+    letter-spacing: -1px;
+  }
+
+  .row-drag-handle:active {
+    cursor: grabbing;
+  }
+
+  .row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  @media (max-width: 560px) {
+    .row-edit-item {
+      grid-template-columns: 22px 1fr auto auto;
+    }
+    .row-edit-item .row-val-input {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid #c6d7e3;
+    background: #ffffff;
+    color: #48687f;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+
+  .icon-btn:hover:not(:disabled) {
+    background: #eaf3f9;
+    border-color: #8ab0c9;
+    color: #173e58;
+  }
+
+  .icon-btn--danger:hover:not(:disabled) {
+    background: #feeceb;
+    border-color: #e0a5a5;
+    color: #b43232;
+  }
+
+  .icon-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .add-row-dashed-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1.5px dashed #a9c2d4;
+    background: #f7fafc;
+    color: #214e6d;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .add-row-dashed-btn:hover {
+    background: #eaf3f9;
+    border-color: #266792;
+  }
+
+  .rows-empty-hint {
+    padding: 12px;
+    border-radius: 9px;
+    background: #f5f9fc;
+    border: 1px dashed #c7d8e5;
+    color: #658196;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Live preview direct photo drag affordance (never included in exported PNG/HTML) */
+  [data-live-photo] {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  [data-live-photo].is-dragging {
+    cursor: grabbing;
+  }
+
+  [data-live-photo]::after {
+    content: '드래그하여 이동 · 휠로 확대';
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    transform: translateX(-50%);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(12, 26, 38, 0.76);
+    color: #e9f4fc;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease;
+    z-index: 6;
+  }
+
+  [data-live-photo]:hover::after,
+  [data-live-photo].is-dragging::after {
+    opacity: 1;
+  }
+
+  .mini-btn {
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid #bfd1de;
+    background: #ffffff;
+    color: #214e6d;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mini-btn:hover {
+    background: #eef5fa;
+  }
+
+  .preset-load-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .width-preset-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .width-chip-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #bdd0de;
+    background: #ffffff;
+    color: #234d6b;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .width-chip-btn:hover {
+    background: #edf4f9;
+    border-color: #7fa7c2;
+  }
+
+  .width-chip-btn.is-active {
+    background: #173e58;
+    border-color: #173e58;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(23, 62, 88, 0.22);
+  }
+
+  .compat-box {
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eef5fa;
+    border: 1px solid #cbe0ee;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .compat-headline {
+    font-size: 12px;
+    font-weight: 800;
+    color: #173e58;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .compat-headline-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1d577d;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .compat-headline-tag.is-custom {
+    background: #6c8294;
+  }
+
+  .dragon-chips {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .dragon-chip {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid #c5d7e4;
+    background: rgba(255, 255, 255, 0.85);
+    color: #4f6f86;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .dragon-chip:hover {
+    border-color: #6d9ab8;
+    color: #173e58;
+    background: #ffffff;
+  }
+
+  .dragon-chip.is-match {
+    background: #235b7e;
+    border-color: #1b4966;
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(23, 62, 88, 0.18);
+  }
+
+  .affil-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #dceaf4;
+    color: #173e58;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+
+  .affil-badge.is-jdpa {
+    background: #f6e4e6;
+    color: #8f2430;
+  }
+
+  .affil-badge.is-custom {
+    background: #e7ecef;
+    color: #425868;
+  }
+
+  .field-hint {
+    font-size: 11px;
+    font-weight: 600;
+    color: #54738a;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav" role="tablist" aria-label="AGENT CARD MAKER 및 S.A.B.L.E AGENT CARDS 전환">
+  <button id="tab-btn-maker" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-maker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 20h9"></path>
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+    </svg>
+    <span>AGENT CARD MAKER</span>
+  </button>
+  <button id="tab-btn-gallery" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-gallery">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+    </svg>
+    <span>S.A.B.L.E AGENT CARDS</span>
+    <span id="nav-count-pill" class="tab-pill">9명</span>
+  </button>
+</nav>
+
+<div id="tab-gallery" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-gallery">
+
+<header class="toolbar">
+  <div class="toolbar-info">
+    <span class="toolbar-title">S.A.B.L.E AGENT CARDS</span>
+    <span id="agent-count-badge" class="toolbar-badge">9 / 9명</span>
+  </div>
+  <div class="toolbar-actions">
+    <span id="batch-status" class="toolbar-status" aria-live="polite"></span>
+    <button id="capture-all-btn" class="capture-btn capture-btn--all" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <span id="capture-all-label">전체 PNG 일괄 저장 (9장)</span>
+    </button>
+  </div>
+</header>
+
+<main class="cards-grid">
+
+<!-- ==================== 1. 마하 (MACH) ==================== -->
+<section class="card-item" data-agent="마하" data-filename="SABLE_MACH_card.png">
+<div class="capture-card" style="width:100%;max-width:360px;margin:0 auto;background:linear-gradient(145deg,#ffffff 0%,#f7fafd 70%,#edf3f8 100%);border:1px solid #a9bfce;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 9px 26px rgba(0,0,0,.25);color:#17384e;position:relative;">
+
+
+<div style="position:absolute;top:0;right:0;width:23%;height:52%;background:linear-gradient(180deg,#387ba6 0%,#235477 55%,#173b59 80%,#0c2235 100%);z-index:2;pointer-events:none;"></div>
+<div style="position:absolute;top:0;right:23%;width:1px;height:52%;background:#00e5ff;z-index:4;pointer-events:none;"></div>
+
+
+<div style="position:relative;z-index:1;padding:14px 15px 10px;">
+<div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#173e58;">S.A.B.L.E</div>
+<div style="font-size:8px;letter-spacing:2px;color:#7893a7;margin-top:4px;">AGENT IDENTIFICATION CARD</div>
+</div>
+
+
+<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">
+
+
+<div style="width:67%;height:235px;position:relative;background:#1b292b;border:1px solid #a7bdcc;overflow:hidden;box-sizing:border-box;">
+<img src="https://i.postimg.cc/d0R5NVMy/maha-peulopil.png" crossorigin="anonymous" alt="마하" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;">
+
+
+<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+</div>
+
+
+<div style="flex:1;min-width:0;"></div>
+
+</div>
+
+
+<div style="position:absolute;top:40px;right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">
+
+
+<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:7px;font-weight:800;letter-spacing:.5px;color:#d7ebf8;white-space:nowrap;">CORE NO.</div>
+<div style="font-size:25px;font-weight:900;letter-spacing:-.7px;color:#ffffff;line-height:1.1;white-space:nowrap;">N.34</div>
+</div>
+
+
+<div style="width:70%;height:1px;background:rgba(204,232,249,.7);flex-shrink:0;"></div>
+
+
+<div style="display:flex;align-items:center;justify-content:center;width:100%;">
+<img src="https://i.postimg.cc/NFcpXrgg/sable-gold-shield-matched-design.png" crossorigin="anonymous" alt="VERIFIED" style="display:block;width:32px;height:38px;object-fit:contain;">
+</div>
+
+
+<div style="width:100%;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:9px;font-weight:900;letter-spacing:.2px;color:#ffffff;">VERIFIED</div>
+<div style="font-size:7px;font-weight:700;letter-spacing:.3px;color:#d7ebf8;">IDENTITY</div>
+</div>
+
+</div>
+
+
+<div style="position:relative;isolation:isolate;">
+
+
+<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;">
+<img src="https://i.postimg.cc/PqN3sySJ/gihahagjeog-yong-munjang-logo-nabjagemblem.png" crossorigin="anonymous" alt="" style="display:block;width:100%;height:100%;object-fit:contain;opacity:.12;">
+</div>
+
+
+<div style="position:relative;z-index:1;padding:13px 15px 12px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:1px;font-weight:700;color:#102c42;line-height:1.1;">MACH</div>
+<div style="margin-top:9px;display:inline-block;background:linear-gradient(90deg,#235b7e,#397fa9);padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff;">현장작전부 · 현장 2과</div>
+</div>
+
+
+<div style="position:relative;z-index:1;padding:0 15px;">
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-top:1px solid #b7cad8;border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">SPECIES</div>
+<div style="padding:10px 8px;font-size:11px;font-weight:700;color:#17384e;overflow-wrap:anywhere;">전기계 드래곤 · ELECTRIC DRAGON</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">AGE / SEX</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">28세 / Male</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">HEIGHT</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">189cm</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BIRTHDAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">3월 23일</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BLANK DAY</div>
+<div style="position:relative;padding:10px 8px;min-width:0;">
+<span style="font-size:12px;font-weight:800;color:transparent;user-select:text;white-space:nowrap;">매달 15일</span>
+<span style="position:absolute;top:3px;left:8px;font-size:7px;font-weight:600;letter-spacing:.3px;color:#a9bac7;pointer-events:none;">DRAG TO REVEAL</span>
+</div>
+</div>
+
+</div>
+
+
+<div style="padding:15px 15px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1;">
+<div>
+<div style="font-size:8px;letter-spacing:1.3px;color:#397ca4;font-weight:900;">SABLE AGENCY</div>
+<div style="font-size:7px;letter-spacing:1px;color:#839aab;margin-top:5px;">AUTHORIZED PERSONNEL</div>
+</div>
+
+
+<div style="display:flex;align-items:stretch;gap:2px;height:26px;overflow:hidden;">
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+</div>
+</div>
+
+</div>
+
+
+<div style="height:5px;background:linear-gradient(90deg,#173e58,#65b7e5 55%,#173e58);"></div>
+
+</div>
+
+<div class="capture-controls">
+  <button class="capture-btn capture-btn--full js-capture-one" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span class="js-btn-label">마하 (MACH) PNG 저장</span>
+  </button>
+  <div class="capture-status js-card-status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ==================== 2. 시이카 (SHIIKA) ==================== -->
+<section class="card-item" data-agent="시이카" data-filename="SABLE_SHIIKA_card.png">
+<div class="capture-card" style="width:100%;max-width:360px;margin:0 auto;background:linear-gradient(145deg,#ffffff 0%,#f7fafd 70%,#edf3f8 100%);border:1px solid #a9bfce;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 9px 26px rgba(0,0,0,.25);color:#17384e;position:relative;">
+
+
+<div style="position:absolute;top:0;right:0;width:23%;height:52%;background:linear-gradient(180deg,#387ba6 0%,#235477 55%,#173b59 80%,#0c2235 100%);z-index:2;pointer-events:none;"></div>
+<div style="position:absolute;top:0;right:23%;width:1px;height:52%;background:#00e5ff;z-index:4;pointer-events:none;"></div>
+
+
+<div style="position:relative;z-index:1;padding:14px 15px 10px;">
+<div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#173e58;">S.A.B.L.E</div>
+<div style="font-size:8px;letter-spacing:2px;color:#7893a7;margin-top:4px;">AGENT IDENTIFICATION CARD</div>
+</div>
+
+
+<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">
+
+
+<div style="width:68%;height:235px;position:relative;background:#1b292b;border:1px solid #a7bdcc;overflow:hidden;box-sizing:border-box;">
+<img src="https://i.postimg.cc/ryPPpVty/peulopil.png" crossorigin="anonymous" alt="시이카" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;">
+
+
+<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+</div>
+
+
+<div style="flex:1;min-width:0;"></div>
+
+</div>
+
+
+<div style="position:absolute;top:40px;right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">
+
+
+<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:7px;font-weight:800;letter-spacing:.5px;color:#d7ebf8;white-space:nowrap;">CORE NO.</div>
+<div style="font-size:25px;font-weight:900;letter-spacing:-.7px;color:#ffffff;line-height:1.1;white-space:nowrap;">N.07</div>
+</div>
+
+
+<div style="width:70%;height:1px;background:rgba(204,232,249,.7);flex-shrink:0;"></div>
+
+
+<div style="display:flex;align-items:center;justify-content:center;width:100%;">
+<img src="https://i.postimg.cc/NFcpXrgg/sable-gold-shield-matched-design.png" crossorigin="anonymous" alt="VERIFIED" style="display:block;width:32px;height:38px;object-fit:contain;">
+</div>
+
+
+<div style="width:100%;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:9px;font-weight:900;letter-spacing:.2px;color:#ffffff;">VERIFIED</div>
+<div style="font-size:7px;font-weight:700;letter-spacing:.3px;color:#d7ebf8;">IDENTITY</div>
+</div>
+
+</div>
+
+
+<div style="position:relative;isolation:isolate;">
+
+
+<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;">
+<img src="https://i.postimg.cc/PqN3sySJ/gihahagjeog-yong-munjang-logo-nabjagemblem.png" crossorigin="anonymous" alt="" style="display:block;width:100%;height:100%;object-fit:contain;opacity:.12;">
+</div>
+
+
+<div style="position:relative;z-index:1;padding:13px 15px 12px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:1px;font-weight:700;color:#102c42;line-height:1.1;">SHIIKA</div>
+<div style="margin-top:9px;display:inline-block;background:linear-gradient(90deg,#235b7e,#397fa9);padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff;">현장작전부 · 현장 2과</div>
+</div>
+
+
+<div style="position:relative;z-index:1;padding:0 15px;">
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-top:1px solid #b7cad8;border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">SPECIES</div>
+<div style="padding:10px 8px;font-size:11px;font-weight:700;color:#17384e;overflow-wrap:anywhere;">식물계 드래곤 · PLANT DRAGON</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">AGE / SEX</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">27세 / Male</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">HEIGHT</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">187.5cm</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BIRTHDAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">4월 5일</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BLANK DAY</div>
+<div style="position:relative;padding:10px 8px;min-width:0;">
+<span style="font-size:12px;font-weight:800;color:transparent;user-select:text;white-space:nowrap;">매달 5일</span>
+<span style="position:absolute;top:3px;left:8px;font-size:7px;font-weight:600;letter-spacing:.3px;color:#a9bac7;pointer-events:none;">DRAG TO REVEAL</span>
+</div>
+</div>
+
+</div>
+
+
+<div style="padding:15px 15px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1;">
+<div>
+<div style="font-size:8px;letter-spacing:1.3px;color:#397ca4;font-weight:900;">SABLE AGENCY</div>
+<div style="font-size:7px;letter-spacing:1px;color:#839aab;margin-top:5px;">AUTHORIZED PERSONNEL</div>
+</div>
+
+
+<div style="display:flex;align-items:stretch;gap:2px;height:26px;overflow:hidden;">
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+</div>
+</div>
+
+</div>
+
+
+<div style="height:5px;background:linear-gradient(90deg,#173e58,#65b7e5 55%,#173e58);"></div>
+
+</div>
+
+<div class="capture-controls">
+  <button class="capture-btn capture-btn--full js-capture-one" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span class="js-btn-label">시이카 (SHIIKA) PNG 저장</span>
+  </button>
+  <div class="capture-status js-card-status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ==================== 3. 페이첵 (PAYCHECK) ==================== -->
+<section class="card-item" data-agent="페이첵" data-filename="SABLE_PAYCHECK_card.png">
+<div class="capture-card" style="width:100%;max-width:360px;margin:0 auto;background:linear-gradient(145deg,#ffffff 0%,#f7fafd 70%,#edf3f8 100%);border:1px solid #a9bfce;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 9px 26px rgba(0,0,0,.25);color:#17384e;position:relative;">
+
+
+<div style="position:absolute;top:0;right:0;width:23%;height:52%;background:linear-gradient(180deg,#387ba6 0%,#235477 55%,#173b59 80%,#0c2235 100%);z-index:2;pointer-events:none;"></div>
+<div style="position:absolute;top:0;right:23%;width:1px;height:52%;background:#00e5ff;z-index:4;pointer-events:none;"></div>
+
+
+<div style="position:relative;z-index:1;padding:14px 15px 10px;">
+<div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#173e58;">S.A.B.L.E</div>
+<div style="font-size:8px;letter-spacing:2px;color:#7893a7;margin-top:4px;">AGENT IDENTIFICATION CARD</div>
+</div>
+
+
+<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">
+
+
+<div style="width:67%;height:235px;position:relative;background:#1b292b;border:1px solid #a7bdcc;overflow:hidden;box-sizing:border-box;">
+<img src="https://i.postimg.cc/VkGQJ4jn/peicheg-peulopil.png" crossorigin="anonymous" alt="페이첵" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;">
+
+
+<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+</div>
+
+
+<div style="flex:1;min-width:0;"></div>
+
+</div>
+
+
+<div style="position:absolute;top:40px;right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">
+
+
+<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:7px;font-weight:800;letter-spacing:.5px;color:#d7ebf8;white-space:nowrap;">CORE NO.</div>
+<div style="font-size:25px;font-weight:900;letter-spacing:-.7px;color:#ffffff;line-height:1.1;white-space:nowrap;">N.20</div>
+</div>
+
+
+<div style="width:70%;height:1px;background:rgba(204,232,249,.7);flex-shrink:0;"></div>
+
+
+<div style="display:flex;align-items:center;justify-content:center;width:100%;">
+<img src="https://i.postimg.cc/NFcpXrgg/sable-gold-shield-matched-design.png" crossorigin="anonymous" alt="VERIFIED" style="display:block;width:32px;height:38px;object-fit:contain;">
+</div>
+
+
+<div style="width:100%;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:9px;font-weight:900;letter-spacing:.2px;color:#ffffff;">VERIFIED</div>
+<div style="font-size:7px;font-weight:700;letter-spacing:.3px;color:#d7ebf8;">IDENTITY</div>
+</div>
+
+</div>
+
+
+<div style="position:relative;isolation:isolate;">
+
+
+<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;">
+<img src="https://i.postimg.cc/PqN3sySJ/gihahagjeog-yong-munjang-logo-nabjagemblem.png" crossorigin="anonymous" alt="" style="display:block;width:100%;height:100%;object-fit:contain;opacity:.12;">
+</div>
+
+
+<div style="position:relative;z-index:1;padding:13px 15px 12px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:1px;font-weight:700;color:#102c42;line-height:1.1;">PAYCHECK</div>
+<div style="margin-top:9px;display:inline-block;background:linear-gradient(90deg,#235b7e,#397fa9);padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff;">현장작전부 · 현장 1과 통신지원</div>
+</div>
+
+
+<div style="position:relative;z-index:1;padding:0 15px;">
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-top:1px solid #b7cad8;border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">SPECIES</div>
+<div style="padding:10px 8px;font-size:11px;font-weight:700;color:#17384e;overflow-wrap:anywhere;">전파계 드래곤 · SIGNAL DRAGON</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">AGE / SEX</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">23세 / Male</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">HEIGHT</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">185cm</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BIRTHDAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">1월 22일</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BLANK DAY</div>
+<div style="position:relative;padding:10px 8px;min-width:0;">
+<span style="font-size:12px;font-weight:800;color:transparent;user-select:text;white-space:nowrap;">매달 10일</span>
+<span style="position:absolute;top:3px;left:8px;font-size:7px;font-weight:600;letter-spacing:.3px;color:#a9bac7;pointer-events:none;">DRAG TO REVEAL</span>
+</div>
+</div>
+
+</div>
+
+
+<div style="padding:15px 15px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1;">
+<div>
+<div style="font-size:8px;letter-spacing:1.3px;color:#397ca4;font-weight:900;">SABLE AGENCY</div>
+<div style="font-size:7px;letter-spacing:1px;color:#839aab;margin-top:5px;">AUTHORIZED PERSONNEL</div>
+</div>
+
+
+<div style="display:flex;align-items:stretch;gap:2px;height:26px;overflow:hidden;">
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+</div>
+</div>
+
+</div>
+
+
+<div style="height:5px;background:linear-gradient(90deg,#173e58,#65b7e5 55%,#173e58);"></div>
+
+</div>
+
+<div class="capture-controls">
+  <button class="capture-btn capture-btn--full js-capture-one" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span class="js-btn-label">페이첵 (PAYCHECK) PNG 저장</span>
+  </button>
+  <div class="capture-status js-card-status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ==================== 4. 체인 (CHAIN) ==================== -->
+<section class="card-item" data-agent="체인" data-filename="SABLE_CHAIN_card.png">
+<div class="capture-card" style="width:100%;max-width:360px;margin:0 auto;background:linear-gradient(145deg,#ffffff 0%,#f7fafd 70%,#edf3f8 100%);border:1px solid #a9bfce;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 9px 26px rgba(0,0,0,.25);color:#17384e;position:relative;">
+
+
+<div style="position:absolute;top:0;right:0;width:23%;height:52%;background:linear-gradient(180deg,#387ba6 0%,#235477 55%,#173b59 80%,#0c2235 100%);z-index:2;pointer-events:none;"></div>
+<div style="position:absolute;top:0;right:23%;width:1px;height:52%;background:#00e5ff;z-index:4;pointer-events:none;"></div>
+
+
+<div style="position:relative;z-index:1;padding:14px 15px 10px;">
+<div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#173e58;">S.A.B.L.E</div>
+<div style="font-size:8px;letter-spacing:2px;color:#7893a7;margin-top:4px;">AGENT IDENTIFICATION CARD</div>
+</div>
+
+
+<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">
+
+
+<div style="width:76%;height:235px;position:relative;background:#1b292b;border:1px solid #a7bdcc;overflow:hidden;box-sizing:border-box;">
+<img src="https://i.postimg.cc/fLB8DgN5/siheompeulopil2.png" crossorigin="anonymous" alt="체인" style="position:absolute;top:59%;left:50%;width:calc(100% + 2px);height:auto;display:block;transform:translate(-50%,-50%);">
+
+
+<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+</div>
+
+
+<div style="flex:1;min-width:0;"></div>
+
+</div>
+
+
+<div style="position:absolute;top:40px;right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">
+
+
+<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:7px;font-weight:800;letter-spacing:.5px;color:#d7ebf8;white-space:nowrap;">CORE NO.</div>
+<div style="font-size:25px;font-weight:900;letter-spacing:-.7px;color:#ffffff;line-height:1.1;white-space:nowrap;">N.15</div>
+</div>
+
+
+<div style="width:70%;height:1px;background:rgba(204,232,249,.7);flex-shrink:0;"></div>
+
+
+<div style="display:flex;align-items:center;justify-content:center;width:100%;">
+<img src="https://i.postimg.cc/NFcpXrgg/sable-gold-shield-matched-design.png" crossorigin="anonymous" alt="VERIFIED" style="display:block;width:32px;height:38px;object-fit:contain;">
+</div>
+
+
+<div style="width:100%;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:9px;font-weight:900;letter-spacing:.2px;color:#ffffff;">VERIFIED</div>
+<div style="font-size:7px;font-weight:700;letter-spacing:.3px;color:#d7ebf8;">IDENTITY</div>
+</div>
+
+</div>
+
+
+<div style="position:relative;isolation:isolate;">
+
+
+<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;">
+<img src="https://i.postimg.cc/PqN3sySJ/gihahagjeog-yong-munjang-logo-nabjagemblem.png" crossorigin="anonymous" alt="" style="display:block;width:100%;height:100%;object-fit:contain;opacity:.12;">
+</div>
+
+
+<div style="position:relative;z-index:1;padding:13px 15px 12px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:1px;font-weight:700;color:#102c42;line-height:1.1;">CHAIN</div>
+<div style="margin-top:9px;display:inline-block;background:linear-gradient(90deg,#235b7e,#397fa9);padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff;">현장작전부 · 현장 1과 팀장</div>
+</div>
+
+
+<div style="position:relative;z-index:1;padding:0 15px;">
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-top:1px solid #b7cad8;border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">SPECIES</div>
+<div style="padding:10px 8px;font-size:11px;font-weight:700;color:#17384e;overflow-wrap:anywhere;">화룡 · FIRE DRAGON</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">AGE / SEX</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">29세 / Male</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">HEIGHT</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">191cm</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BIRTHDAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">11월 9일</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BLANK DAY</div>
+<div style="position:relative;padding:10px 8px;min-width:0;">
+<span style="font-size:12px;font-weight:800;color:transparent;user-select:text;white-space:nowrap;">매달 24일</span>
+<span style="position:absolute;top:3px;left:8px;font-size:7px;font-weight:600;letter-spacing:.3px;color:#a9bac7;pointer-events:none;">DRAG TO REVEAL</span>
+</div>
+</div>
+
+</div>
+
+
+<div style="padding:15px 15px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1;">
+<div>
+<div style="font-size:8px;letter-spacing:1.3px;color:#397ca4;font-weight:900;">SABLE AGENCY</div>
+<div style="font-size:7px;letter-spacing:1px;color:#839aab;margin-top:5px;">AUTHORIZED PERSONNEL</div>
+</div>
+
+
+<div style="display:flex;align-items:stretch;gap:2px;height:26px;overflow:hidden;">
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+</div>
+</div>
+
+</div>
+
+
+<div style="height:5px;background:linear-gradient(90deg,#173e58,#65b7e5 55%,#173e58);"></div>
+
+</div>
+
+<div class="capture-controls">
+  <button class="capture-btn capture-btn--full js-capture-one" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span class="js-btn-label">체인 (CHAIN) PNG 저장</span>
+  </button>
+  <div class="capture-status js-card-status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ==================== 5. 콤마 (COMMA) ==================== -->
+<section class="card-item" data-agent="콤마" data-filename="SABLE_COMMA_card.png">
+<div class="capture-card" style="width:100%;max-width:360px;margin:0 auto;background:linear-gradient(145deg,#ffffff 0%,#f7fafd 70%,#edf3f8 100%);border:1px solid #a9bfce;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 9px 26px rgba(0,0,0,.25);color:#17384e;position:relative;">
+
+
+<div style="position:absolute;top:0;right:0;width:23%;height:52%;background:linear-gradient(180deg,#387ba6 0%,#235477 55%,#173b59 80%,#0c2235 100%);z-index:2;pointer-events:none;"></div>
+<div style="position:absolute;top:0;right:23%;width:1px;height:52%;background:#00e5ff;z-index:4;pointer-events:none;"></div>
+
+
+<div style="position:relative;z-index:1;padding:14px 15px 10px;">
+<div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#173e58;">S.A.B.L.E</div>
+<div style="font-size:8px;letter-spacing:2px;color:#7893a7;margin-top:4px;">AGENT IDENTIFICATION CARD</div>
+</div>
+
+
+<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">
+
+
+<div style="width:67%;height:235px;position:relative;background:#1b292b;border:1px solid #a7bdcc;overflow:hidden;box-sizing:border-box;">
+<img src="https://i.postimg.cc/W3tTKF46/komma-peuloping.png" crossorigin="anonymous" alt="콤마" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;">
+
+
+<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+</div>
+
+
+<div style="flex:1;min-width:0;"></div>
+
+</div>
+
+
+<div style="position:absolute;top:40px;right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">
+
+
+<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:7px;font-weight:800;letter-spacing:.5px;color:#d7ebf8;white-space:nowrap;">CORE NO.</div>
+<div style="font-size:25px;font-weight:900;letter-spacing:-.7px;color:#ffffff;line-height:1.1;white-space:nowrap;">N.03</div>
+</div>
+
+
+<div style="width:70%;height:1px;background:rgba(204,232,249,.7);flex-shrink:0;"></div>
+
+
+<div style="display:flex;align-items:center;justify-content:center;width:100%;">
+<img src="https://i.postimg.cc/NFcpXrgg/sable-gold-shield-matched-design.png" crossorigin="anonymous" alt="VERIFIED" style="display:block;width:32px;height:38px;object-fit:contain;">
+</div>
+
+
+<div style="width:100%;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:9px;font-weight:900;letter-spacing:.2px;color:#ffffff;">VERIFIED</div>
+<div style="font-size:7px;font-weight:700;letter-spacing:.3px;color:#d7ebf8;">IDENTITY</div>
+</div>
+
+</div>
+
+
+<div style="position:relative;isolation:isolate;">
+
+
+<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;">
+<img src="https://i.postimg.cc/PqN3sySJ/gihahagjeog-yong-munjang-logo-nabjagemblem.png" crossorigin="anonymous" alt="" style="display:block;width:100%;height:100%;object-fit:contain;opacity:.12;">
+</div>
+
+
+<div style="position:relative;z-index:1;padding:13px 15px 12px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:1px;font-weight:700;color:#102c42;line-height:1.1;">COMMA</div>
+<div style="margin-top:9px;display:inline-block;background:linear-gradient(90deg,#235b7e,#397fa9);padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff;">현장작전부 · 특수작전과</div>
+</div>
+
+
+<div style="position:relative;z-index:1;padding:0 15px;">
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-top:1px solid #b7cad8;border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">SPECIES</div>
+<div style="padding:10px 8px;font-size:11px;font-weight:700;color:#17384e;overflow-wrap:anywhere;">광학계 드래곤 · OPTICAL DRAGON</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">AGE / SEX</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">28세 / Male</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">HEIGHT</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">188cm</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BIRTHDAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">6월 5일</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BLANK DAY</div>
+<div style="position:relative;padding:10px 8px;min-width:0;">
+<span style="font-size:12px;font-weight:800;color:transparent;user-select:text;white-space:nowrap;">매달 3일</span>
+<span style="position:absolute;top:3px;left:8px;font-size:7px;font-weight:600;letter-spacing:.3px;color:#a9bac7;pointer-events:none;">DRAG TO REVEAL</span>
+</div>
+</div>
+
+</div>
+
+
+<div style="padding:15px 15px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1;">
+<div>
+<div style="font-size:8px;letter-spacing:1.3px;color:#397ca4;font-weight:900;">SABLE AGENCY</div>
+<div style="font-size:7px;letter-spacing:1px;color:#839aab;margin-top:5px;">AUTHORIZED PERSONNEL</div>
+</div>
+
+
+<div style="display:flex;align-items:stretch;gap:2px;height:26px;overflow:hidden;">
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+</div>
+</div>
+
+</div>
+
+
+<div style="height:5px;background:linear-gradient(90deg,#173e58,#65b7e5 55%,#173e58);"></div>
+
+</div>
+
+<div class="capture-controls">
+  <button class="capture-btn capture-btn--full js-capture-one" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span class="js-btn-label">콤마 (COMMA) PNG 저장</span>
+  </button>
+  <div class="capture-status js-card-status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ==================== 6. 조제 (JOJE) ==================== -->
+<section class="card-item" data-agent="조제" data-filename="SABLE_JOJE_card.png">
+<div class="capture-card" style="width:100%;max-width:360px;margin:0 auto;background:linear-gradient(145deg,#ffffff 0%,#f7fafd 70%,#edf3f8 100%);border:1px solid #a9bfce;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 9px 26px rgba(0,0,0,.25);color:#17384e;position:relative;">
+
+
+<div style="position:absolute;top:0;right:0;width:23%;height:52%;background:linear-gradient(180deg,#387ba6 0%,#235477 55%,#173b59 80%,#0c2235 100%);z-index:2;pointer-events:none;"></div>
+<div style="position:absolute;top:0;right:23%;width:1px;height:52%;background:#00e5ff;z-index:4;pointer-events:none;"></div>
+
+
+<div style="position:relative;z-index:1;padding:14px 15px 10px;">
+<div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#173e58;">S.A.B.L.E</div>
+<div style="font-size:8px;letter-spacing:2px;color:#7893a7;margin-top:4px;">AGENT IDENTIFICATION CARD</div>
+</div>
+
+
+<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">
+
+
+<div style="width:67%;height:235px;position:relative;background:#1b292b;border:1px solid #a7bdcc;overflow:hidden;box-sizing:border-box;">
+<img src="https://i.postimg.cc/KvQJtPsT/joje-peulopil.png" crossorigin="anonymous" alt="조제" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;">
+
+
+<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+</div>
+
+
+<div style="flex:1;min-width:0;"></div>
+
+</div>
+
+
+<div style="position:absolute;top:40px;right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">
+
+
+<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:7px;font-weight:800;letter-spacing:.5px;color:#d7ebf8;white-space:nowrap;">CORE NO.</div>
+<div style="font-size:25px;font-weight:900;letter-spacing:-.7px;color:#ffffff;line-height:1.1;white-space:nowrap;">N.13</div>
+</div>
+
+
+<div style="width:70%;height:1px;background:rgba(204,232,249,.7);flex-shrink:0;"></div>
+
+
+<div style="display:flex;align-items:center;justify-content:center;width:100%;">
+<img src="https://i.postimg.cc/NFcpXrgg/sable-gold-shield-matched-design.png" crossorigin="anonymous" alt="VERIFIED" style="display:block;width:32px;height:38px;object-fit:contain;">
+</div>
+
+
+<div style="width:100%;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:9px;font-weight:900;letter-spacing:.2px;color:#ffffff;">VERIFIED</div>
+<div style="font-size:7px;font-weight:700;letter-spacing:.3px;color:#d7ebf8;">IDENTITY</div>
+</div>
+
+</div>
+
+
+<div style="position:relative;isolation:isolate;">
+
+
+<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;">
+<img src="https://i.postimg.cc/PqN3sySJ/gihahagjeog-yong-munjang-logo-nabjagemblem.png" crossorigin="anonymous" alt="" style="display:block;width:100%;height:100%;object-fit:contain;opacity:.12;">
+</div>
+
+
+<div style="position:relative;z-index:1;padding:13px 15px 12px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:1px;font-weight:700;color:#102c42;line-height:1.1;">JOJE</div>
+<div style="margin-top:9px;display:inline-block;background:linear-gradient(90deg,#235b7e,#397fa9);padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff;">의료 관리부 · 의료 1과 팀장</div>
+</div>
+
+
+<div style="position:relative;z-index:1;padding:0 15px;">
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-top:1px solid #b7cad8;border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">SPECIES</div>
+<div style="padding:10px 8px;font-size:11px;font-weight:700;color:#17384e;overflow-wrap:anywhere;">맹독계 드래곤 · VENOM DRAGON</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">AGE / SEX</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">30세 / Male</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">HEIGHT</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">189cm</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BIRTHDAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">8월 22일</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BLANK DAY</div>
+<div style="position:relative;padding:10px 8px;min-width:0;">
+<span style="font-size:12px;font-weight:800;color:transparent;user-select:text;white-space:nowrap;">매달 13일</span>
+<span style="position:absolute;top:3px;left:8px;font-size:7px;font-weight:600;letter-spacing:.3px;color:#a9bac7;pointer-events:none;">DRAG TO REVEAL</span>
+</div>
+</div>
+
+</div>
+
+
+<div style="padding:15px 15px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1;">
+<div>
+<div style="font-size:8px;letter-spacing:1.3px;color:#397ca4;font-weight:900;">SABLE AGENCY</div>
+<div style="font-size:7px;letter-spacing:1px;color:#839aab;margin-top:5px;">AUTHORIZED PERSONNEL</div>
+</div>
+
+
+<div style="display:flex;align-items:stretch;gap:2px;height:26px;overflow:hidden;">
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+</div>
+</div>
+
+</div>
+
+
+<div style="height:5px;background:linear-gradient(90deg,#173e58,#65b7e5 55%,#173e58);"></div>
+
+</div>
+
+<div class="capture-controls">
+  <button class="capture-btn capture-btn--full js-capture-one" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span class="js-btn-label">조제 (JOJE) PNG 저장</span>
+  </button>
+  <div class="capture-status js-card-status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ==================== 7. 룰렌 (LULLEN) ==================== -->
+<section class="card-item" data-agent="룰렌" data-filename="POACHER_LULLEN_card.png">
+<div class="capture-card" style="width:100%;max-width:360px;margin:0 auto;background:linear-gradient(145deg,#17191c 0%,#0d0e10 70%,#141416 100%);border:1px solid #626267;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 9px 26px rgba(0,0,0,.45);color:#e9e7e7;position:relative;">
+
+
+<div style="position:absolute;top:0;right:0;width:23%;height:53%;background:linear-gradient(160deg,#72282b,#45191c 65%,#231315);z-index:0;"></div>
+<div style="position:absolute;top:0;right:23%;width:1px;height:53%;background:#8e3b3e;opacity:.7;"></div>
+
+
+<div style="position:relative;z-index:2;width:100%;height:32px;overflow:hidden;">
+  <img src="https://i.postimg.cc/hjg25B8x/hazard-tape.gif" crossorigin="anonymous" alt="" style="display:block;width:100%;height:100%;object-fit:cover;">
+</div>
+
+
+<div style="position:relative;z-index:1;padding:14px 15px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+<div>
+<div style="font-size:10px;font-weight:900;letter-spacing:2.5px;color:#e2dada;">POACHER DOSSIER</div>
+<div style="font-size:8px;letter-spacing:2px;color:#9b9696;margin-top:4px;">CLASSIFIED INTELLIGENCE</div>
+</div>
+</div>
+
+
+<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">
+
+<div style="width:76%;height:235px;position:relative;background:#202126;border:1px solid #4d4d53;overflow:hidden;box-sizing:border-box;">
+<img src="https://i.postimg.cc/hvVHZT0L/peulopil.png" crossorigin="anonymous" alt="룰렌" style="position:absolute;top:59%;left:50%;width:100%;height:auto;display:block;transform:translate(-50%,-50%);">
+
+
+<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #c1b7b7;border-left:2px solid #c1b7b7;"></div>
+<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid #c1b7b7;border-right:2px solid #c1b7b7;"></div>
+<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #c1b7b7;border-left:2px solid #c1b7b7;"></div>
+<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid #c1b7b7;border-right:2px solid #c1b7b7;"></div>
+</div>
+
+
+<div style="flex:1;min-width:0;position:relative;left:7px;top:-80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;">
+
+<div style="width:47px;height:47px;border:1px solid #d7a1a1;border-radius:50%;position:relative;box-sizing:border-box;flex-shrink:0;">
+<div style="position:absolute;top:50%;left:50%;width:25px;height:25px;border:1px solid #d7a1a1;border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box;"></div>
+<div style="position:absolute;top:50%;left:50%;width:7px;height:7px;background:#e1b0b0;border-radius:50%;transform:translate(-50%,-50%);"></div>
+<div style="position:absolute;top:50%;left:50%;width:59px;height:1px;background:#d7a1a1;transform:translate(-50%,-50%);"></div>
+<div style="position:absolute;top:50%;left:50%;width:1px;height:59px;background:#d7a1a1;transform:translate(-50%,-50%);"></div>
+</div>
+
+<div style="width:100%;font-size:8px;font-weight:900;letter-spacing:1px;color:#e4b5b5;text-align:center;line-height:1.6;">SUBJECT<br>FILE</div>
+<div style="height:1px;width:65%;background:#b77b7b;"></div>
+<div style="width:100%;font-size:8px;letter-spacing:1px;color:#cba4a4;text-align:center;white-space:nowrap;">FILE NO. 07</div>
+</div>
+</div>
+
+
+<div style="position:relative;z-index:1;padding:13px 15px 12px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:1px;font-weight:700;color:#f2eded;line-height:1.1;">LULLEN</div>
+<div style="margin-top:9px;display:inline-block;background:linear-gradient(90deg,#782c30,#401a1e);padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:1.2px;color:#f8e7e7;">POACHER EXECUTIVE</div>
+</div>
+
+
+<div style="position:relative;z-index:1;padding:0 15px;">
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-top:1px solid #49474a;border-bottom:1px solid #343337;">
+<div style="background:#242427;padding:10px 8px;font-size:10px;font-weight:800;color:#a9a3a6;">SPECIES</div>
+<div style="padding:10px 8px;font-size:11px;font-weight:700;color:#e4e0e0;overflow-wrap:anywhere;">수면형 드래곤 · SLEEP DRAGON</div>
+</div>
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #343337;">
+<div style="background:#242427;padding:10px 8px;font-size:10px;font-weight:800;color:#a9a3a6;">AGE / SEX</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#e4e0e0;">27세 / Male</div>
+</div>
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #343337;">
+<div style="background:#242427;padding:10px 8px;font-size:10px;font-weight:800;color:#a9a3a6;">HEIGHT</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#e4e0e0;">191cm</div>
+</div>
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #343337;">
+<div style="background:#242427;padding:10px 8px;font-size:10px;font-weight:800;color:#a9a3a6;">BIRTHDAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#e4e0e0;">UNKNOWN</div>
+</div>
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #343337;">
+<div style="background:#242427;padding:10px 8px;font-size:10px;font-weight:800;color:#a9a3a6;">BLANK DAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#e4e0e0;">UNKNOWN</div>
+</div>
+</div>
+
+
+<div style="padding:15px 15px 16px;position:relative;z-index:1;">
+<div>
+<div style="font-size:8px;letter-spacing:1.3px;color:#9d6669;font-weight:900;">INTELLIGENCE ARCHIVE</div>
+<div style="font-size:7px;letter-spacing:1px;color:#68666b;margin-top:5px;">SUBJECT UNDER SURVEILLANCE</div>
+</div>
+</div>
+
+
+<div style="height:5px;background:linear-gradient(90deg,#251416,#792e32 55%,#251416);"></div>
+
+</div>
+
+<div class="capture-controls">
+  <button class="capture-btn capture-btn--full js-capture-one" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span class="js-btn-label">룰렌 (LULLEN) PNG 저장</span>
+  </button>
+  <div class="capture-status js-card-status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ==================== 8. 하콘 (HAKON) ==================== -->
+<section class="card-item" data-agent="하콘" data-filename="SABLE_HAKON_card.png">
+<div class="capture-card" style="width:100%;max-width:360px;margin:0 auto;background:linear-gradient(145deg,#ffffff 0%,#f7fafd 70%,#edf3f8 100%);border:1px solid #a9bfce;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 9px 26px rgba(0,0,0,.25);color:#17384e;position:relative;">
+
+
+<div style="position:absolute;top:0;right:0;width:23%;height:52%;background:linear-gradient(180deg,#387ba6 0%,#235477 55%,#173b59 80%,#0c2235 100%);z-index:2;pointer-events:none;"></div>
+<div style="position:absolute;top:0;right:23%;width:1px;height:52%;background:#00e5ff;z-index:4;pointer-events:none;"></div>
+
+
+<div style="position:relative;z-index:1;padding:14px 15px 10px;">
+<div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#173e58;">S.A.B.L.E</div>
+<div style="font-size:8px;letter-spacing:2px;color:#7893a7;margin-top:4px;">AGENT IDENTIFICATION CARD</div>
+</div>
+
+
+<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">
+
+
+<div style="width:76%;height:235px;position:relative;background:#1b292b;border:1px solid #a7bdcc;overflow:hidden;box-sizing:border-box;">
+<img src="https://i.postimg.cc/x1ChZVqK/peulopil2.png" crossorigin="anonymous" alt="하콘" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;">
+
+
+<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-left:2px solid #b9dff5;"></div>
+<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid #b9dff5;border-right:2px solid #b9dff5;"></div>
+</div>
+
+
+<div style="flex:1;min-width:0;"></div>
+
+</div>
+
+
+<div style="position:absolute;top:40px;right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">
+
+
+<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:7px;font-weight:800;letter-spacing:.5px;color:#d7ebf8;white-space:nowrap;">CORE NO.</div>
+<div style="font-size:25px;font-weight:900;letter-spacing:-.7px;color:#ffffff;line-height:1.1;white-space:nowrap;">N.35</div>
+</div>
+
+
+<div style="width:70%;height:1px;background:rgba(204,232,249,.7);flex-shrink:0;"></div>
+
+
+<div style="display:flex;align-items:center;justify-content:center;width:100%;">
+<img src="https://i.postimg.cc/NFcpXrgg/sable-gold-shield-matched-design.png" crossorigin="anonymous" alt="VERIFIED" style="display:block;width:32px;height:38px;object-fit:contain;">
+</div>
+
+
+<div style="width:100%;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:9px;font-weight:900;letter-spacing:.2px;color:#ffffff;">VERIFIED</div>
+<div style="font-size:7px;font-weight:700;letter-spacing:.3px;color:#d7ebf8;">IDENTITY</div>
+</div>
+
+</div>
+
+
+<div style="position:relative;isolation:isolate;">
+
+
+<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;">
+<img src="https://i.postimg.cc/PqN3sySJ/gihahagjeog-yong-munjang-logo-nabjagemblem.png" crossorigin="anonymous" alt="" style="display:block;width:100%;height:100%;object-fit:contain;opacity:.12;">
+</div>
+
+
+<div style="position:relative;z-index:1;padding:13px 15px 12px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:1px;font-weight:700;color:#102c42;line-height:1.1;">HAKON</div>
+<div style="margin-top:9px;display:inline-block;background:linear-gradient(90deg,#235b7e,#397fa9);padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff;">현장작전부 · 수중작전과 팀장</div>
+</div>
+
+
+<div style="position:relative;z-index:1;padding:0 15px;">
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-top:1px solid #b7cad8;border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">SPECIES</div>
+<div style="padding:10px 8px;font-size:11px;font-weight:700;color:#17384e;overflow-wrap:anywhere;">수룡 · WATER DRAGON</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">AGE / SEX</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">29세 / Male</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">HEIGHT</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">192cm</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BIRTHDAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#17384e;">6월 8일</div>
+</div>
+
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #d3e0e9;">
+<div style="background:rgba(220,234,244,.94);padding:10px 8px;font-size:10px;font-weight:800;color:#315d7b;">BLANK DAY</div>
+<div style="position:relative;padding:10px 8px;min-width:0;">
+<span style="font-size:12px;font-weight:800;color:transparent;user-select:text;white-space:nowrap;">매달 08일</span>
+<span style="position:absolute;top:3px;left:8px;font-size:7px;font-weight:600;letter-spacing:.3px;color:#a9bac7;pointer-events:none;">DRAG TO REVEAL</span>
+</div>
+</div>
+
+</div>
+
+
+<div style="padding:15px 15px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1;">
+<div>
+<div style="font-size:8px;letter-spacing:1.3px;color:#397ca4;font-weight:900;">SABLE AGENCY</div>
+<div style="font-size:7px;letter-spacing:1px;color:#839aab;margin-top:5px;">AUTHORIZED PERSONNEL</div>
+</div>
+
+
+<div style="display:flex;align-items:stretch;gap:2px;height:26px;overflow:hidden;">
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:5px;background:#17384e;"></span>
+<span style="width:1px;background:#17384e;"></span>
+<span style="width:3px;background:#17384e;"></span>
+<span style="width:2px;background:#17384e;"></span>
+<span style="width:4px;background:#17384e;"></span>
+</div>
+</div>
+
+</div>
+
+
+<div style="height:5px;background:linear-gradient(90deg,#173e58,#65b7e5 55%,#173e58);"></div>
+
+</div>
+
+<div class="capture-controls">
+  <button class="capture-btn capture-btn--full js-capture-one" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span class="js-btn-label">하콘 (HAKON) PNG 저장</span>
+  </button>
+  <div class="capture-status js-card-status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ==================== 9. 소우마 (桐生 颯磨) ==================== -->
+<section class="card-item" data-agent="소우마" data-filename="JDPA_SOUMA_card.png">
+<div class="capture-card" style="width:100%;max-width:360px;margin:0 auto;background:#f8fafb;border:1px solid #b9c8d2;border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:0 9px 26px rgba(0,0,0,.25);color:#20384c;position:relative;">
+
+<div style="position:absolute;top:0;right:0;width:23%;height:52%;background:#253e54;z-index:2;pointer-events:none;">
+</div>
+<div style="position:absolute;top:0;right:23%;width:2px;height:52%;background:#b93643;z-index:4;pointer-events:none;">
+</div>
+
+<div style="position:relative;z-index:1;padding:14px 15px 10px;">
+<div style="display:flex;align-items:center;gap:7px;">
+<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#b93643;flex-shrink:0;"></span>
+<span style="font-family:'Yu Gothic','Noto Sans JP',sans-serif;font-size:17px;font-weight:900;letter-spacing:.5px;color:#20384c;line-height:1;">日本龍族保護庁</span>
+</div>
+<div style="font-size:8px;letter-spacing:1.5px;color:#71828e;margin-top:4px;">JDPA × SABLE · AGENT ID</div>
+</div>
+
+<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">
+
+<div style="width:77%;height:235px;position:relative;background:#c9d2d8;border:1px solid #b9c8d2;overflow:hidden;box-sizing:border-box;">
+<img src="https://i.postimg.cc/x8pBNqBb/peulopil.png" crossorigin="anonymous" alt="소우마" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;">
+
+<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid #8a949c;border-left:2px solid #8a949c;">
+</div>
+<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid #8a949c;border-right:2px solid #8a949c;">
+</div>
+<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid #8a949c;border-left:2px solid #8a949c;">
+</div>
+<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid #8a949c;border-right:2px solid #8a949c;">
+</div>
+</div>
+
+<div style="flex:1;min-width:0;">
+</div>
+</div>
+
+<div style="position:absolute;top:40px;right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">
+
+<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:7px;font-weight:800;letter-spacing:.5px;color:#e3d6c4;white-space:nowrap;">AGENT NO.</div>
+<div style="font-size:25px;font-weight:900;letter-spacing:-.7px;color:#fff8eb;line-height:1.1;white-space:nowrap;">N.12</div>
+</div>
+
+<div style="width:70%;height:1px;background:#e0d0b5;flex-shrink:0;">
+</div>
+
+<div style="display:flex;align-items:center;justify-content:center;width:100%;">
+<div style="position:relative;width:44px;height:54px;background:#d9bd89;clip-path:polygon(0 10%,50% 0,100% 10%,100% 64%,50% 100%,0 64%);">
+<div style="position:absolute;inset:2px;background:#253e54;clip-path:polygon(0 10%,50% 0,100% 10%,100% 64%,50% 100%,0 64%);display:flex;align-items:center;justify-content:center;padding-bottom:10px;padding-right:1px;box-sizing:border-box;font-family:'Yu Mincho','Noto Serif JP',serif;font-size:26px;color:#e6d2ac;">龍</div>
+</div>
+</div>
+
+<div style="width:100%;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:5px;">
+<div style="font-size:9px;font-weight:900;letter-spacing:.2px;color:#fff8eb;">VERIFIED</div>
+<div style="font-size:7px;font-weight:700;letter-spacing:.3px;color:#e3d6c4;">IDENTITY</div>
+</div>
+
+<div style="position:absolute;top:215px;left:50%;transform:translateX(-50%);width:42px;height:28px;border-radius:4px;background:#c9bca0;border:1px solid #e0d6c0;box-sizing:border-box;overflow:hidden;">
+<span style="position:absolute;top:0;bottom:0;left:33.33%;width:1px;background:#92866e;"></span>
+<span style="position:absolute;top:0;bottom:0;left:66.66%;width:1px;background:#92866e;"></span>
+<span style="position:absolute;top:50%;left:0;right:0;height:1px;background:#92866e;"></span>
+</div>
+</div>
+
+<div style="position:relative;isolation:isolate;">
+
+<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;">
+<img src="https://i.postimg.cc/PqN3sySJ/gihahagjeog-yong-munjang-logo-nabjagemblem.png" crossorigin="anonymous" alt="" style="display:block;width:100%;height:100%;object-fit:contain;opacity:.12;">
+</div>
+
+<div style="position:relative;z-index:1;padding:13px 15px 12px;">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:5px;">
+<div style="font-family:'Noto Serif JP','Yu Mincho',serif;font-size:30px;letter-spacing:1px;font-weight:700;color:#20384c;line-height:1.1;white-space:nowrap;">桐生 颯磨</div>
+</div>
+<div style="margin-top:9px;display:inline-block;background:#253e54;padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff4e3;">国際協力要員 · 日本支部</div>
+</div>
+
+<div style="position:relative;z-index:1;padding:0 15px;">
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-top:1px solid #b9c8d2;border-bottom:1px solid #b9c8d2;">
+<div style="background:#e5ebef;padding:10px 8px;font-size:10px;font-weight:800;color:#20384c;">SPECIES</div>
+<div style="padding:10px 8px;font-size:11px;font-weight:700;color:#20384c;overflow-wrap:anywhere;">風龍 · WIND DRAGON</div>
+</div>
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #b9c8d2;">
+<div style="background:#e5ebef;padding:10px 8px;font-size:10px;font-weight:800;color:#20384c;">AGE / SEX</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#20384c;">26歳 / 男性</div>
+</div>
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #b9c8d2;">
+<div style="background:#e5ebef;padding:10px 8px;font-size:10px;font-weight:800;color:#20384c;">HEIGHT</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#20384c;">188cm</div>
+</div>
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #b9c8d2;">
+<div style="background:#e5ebef;padding:10px 8px;font-size:10px;font-weight:800;color:#20384c;">BIRTHDAY</div>
+<div style="padding:10px 8px;font-size:12px;font-weight:700;color:#20384c;">7月4日</div>
+</div>
+
+<div style="display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid #b9c8d2;">
+<div style="background:#e5ebef;padding:10px 8px;font-size:10px;font-weight:800;color:#20384c;">BLANK DAY</div>
+<div style="position:relative;padding:10px 8px;min-width:0;">
+<span style="font-size:12px;font-weight:800;color:transparent;user-select:text;white-space:nowrap;">毎月16日</span>
+<span style="position:absolute;top:3px;left:8px;font-size:7px;font-weight:600;letter-spacing:.3px;color:#71828e;pointer-events:none;">DRAG TO REVEAL</span>
+</div>
+</div>
+</div>
+
+<div style="padding:15px 15px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1;">
+<div>
+<div style="font-size:8px;letter-spacing:1.3px;color:#20384c;font-weight:900;">JDPA × SABLE</div>
+<div style="font-size:7px;letter-spacing:1px;color:#71828e;margin-top:5px;">AUTHORIZED PERSONNEL</div>
+</div>
+
+<div style="display:flex;align-items:stretch;gap:2px;height:26px;overflow:hidden;">
+<span style="width:3px;background:#20384c;"></span>
+<span style="width:1px;background:#20384c;"></span>
+<span style="width:4px;background:#20384c;"></span>
+<span style="width:2px;background:#20384c;"></span>
+<span style="width:1px;background:#20384c;"></span>
+<span style="width:5px;background:#20384c;"></span>
+<span style="width:2px;background:#20384c;"></span>
+<span style="width:3px;background:#20384c;"></span>
+<span style="width:1px;background:#20384c;"></span>
+<span style="width:4px;background:#20384c;"></span>
+<span style="width:2px;background:#20384c;"></span>
+<span style="width:5px;background:#20384c;"></span>
+<span style="width:1px;background:#20384c;"></span>
+<span style="width:3px;background:#20384c;"></span>
+<span style="width:2px;background:#20384c;"></span>
+<span style="width:4px;background:#20384c;"></span>
+</div>
+</div>
+</div>
+
+<div style="height:5px;background:#b93643;">
+</div>
+</div>
+
+<div class="capture-controls">
+  <button class="capture-btn capture-btn--full js-capture-one" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span class="js-btn-label">소우마 (桐生 颯磨) PNG 저장</span>
+  </button>
+  <div class="capture-status js-card-status" aria-live="polite"></div>
+</div>
+</section>
+
+</main>
+</div>
+
+<!-- ==================== TAB 1 (DEFAULT): AGENT CARD MAKER ==================== -->
+<div id="tab-maker" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-maker">
+  <div class="maker-layout">
+
+    <!-- LEFT: FORM CONTROLS -->
+    <div class="maker-form-col">
+
+      <!-- 1. TEMPLATE & THEME -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <div class="panel-title"><span class="panel-step">1</span>카드 양식 &amp; 테마 색상</div>
+          <div class="preset-load-bar">
+            <button id="maker-reset-btn" class="mini-btn" type="button">현재 양식 기본값 초기화</button>
+          </div>
+        </div>
+
+        <div class="theme-cards" id="maker-theme-cards">
+          <button type="button" class="theme-choice is-selected" data-theme="sable">
+            <span class="theme-choice-swatch" style="background:linear-gradient(90deg,#173e58,#387ba6,#00e5ff);"></span>
+            <span class="theme-choice-name">S.A.B.L.E 표준</span>
+            <span class="theme-choice-desc">공식 요원 신분증</span>
+          </button>
+          <button type="button" class="theme-choice" data-theme="poacher">
+            <span class="theme-choice-swatch" style="background:linear-gradient(90deg,#17191c,#72282b,#d7a1a1);"></span>
+            <span class="theme-choice-name">POACHER 기밀</span>
+            <span class="theme-choice-desc">밀렵꾼 감시 파일</span>
+          </button>
+          <button type="button" class="theme-choice" data-theme="jdpa">
+            <span class="theme-choice-swatch" style="background:linear-gradient(90deg,#253e54,#b93643,#d9bd89);"></span>
+            <span class="theme-choice-name">JDPA × SABLE</span>
+            <span class="theme-choice-desc">일본지부 협력요원</span>
+          </button>
+        </div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px dashed #d7e4ed;">
+          <label class="check-label">
+            <input type="checkbox" id="mk-custom-color-on">
+            <span>커스텀 포인트 색상 직접 지정하기</span>
+          </label>
+
+          <div id="mk-custom-color-box" style="display:none;margin-top:12px;" class="form-grid">
+            <div class="field">
+              <span class="field-label">카드 바탕 톤</span>
+              <select id="mk-custom-surface" class="select-input">
+                <option value="light">라이트 (밝은 카드)</option>
+                <option value="dark">다크 (어두운 카드)</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">메인 포인트 색상</span>
+              <div class="color-row">
+                <input type="color" id="mk-custom-primary" class="color-picker" value="#235477">
+                <div class="color-swatches" id="mk-primary-swatches">
+                  <button type="button" class="swatch-dot" data-color="#235477" style="background:#235477;" title="세이블 블루"></button>
+                  <button type="button" class="swatch-dot" data-color="#4c3575" style="background:#4c3575;" title="딥 바이올렛"></button>
+                  <button type="button" class="swatch-dot" data-color="#1b5e4a" style="background:#1b5e4a;" title="택티컬 에메랄드"></button>
+                  <button type="button" class="swatch-dot" data-color="#72282b" style="background:#72282b;" title="크림슨 레드"></button>
+                  <button type="button" class="swatch-dot" data-color="#7c581e" style="background:#7c581e;" title="앤틱 골드"></button>
+                  <button type="button" class="swatch-dot" data-color="#2b313a" style="background:#2b313a;" title="슬레이트 블랙"></button>
+                </div>
+              </div>
+            </div>
+            <div class="field field--full">
+              <span class="field-label">경계 라인(구분선) 포인트 색상</span>
+              <div class="color-row">
+                <input type="color" id="mk-custom-accent" class="color-picker" value="#00e5ff">
+                <div class="color-swatches" id="mk-accent-swatches">
+                  <button type="button" class="swatch-dot" data-color="#00e5ff" style="background:#00e5ff;" title="시안 네온"></button>
+                  <button type="button" class="swatch-dot" data-color="#c084fc" style="background:#c084fc;" title="퍼플 네온"></button>
+                  <button type="button" class="swatch-dot" data-color="#38d9a9" style="background:#38d9a9;" title="민트 네온"></button>
+                  <button type="button" class="swatch-dot" data-color="#b93643" style="background:#b93643;" title="레드 라인"></button>
+                  <button type="button" class="swatch-dot" data-color="#f5c451" style="background:#f5c451;" title="골드 라인"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROFILE PHOTO -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <div class="panel-title"><span class="panel-step">2</span>프로필 이미지 &amp; 구도 조절</div>
+          <button id="mk-photo-reset" class="mini-btn" type="button">구도 초기화</button>
+        </div>
+
+        <div id="mk-dropzone" class="dropzone" tabindex="0" role="button" aria-label="프로필 이미지 파일 선택 또는 드래그 앤 드롭">
+          <div class="dropzone-title">클릭하여 내 컴퓨터에서 이미지 선택 (또는 여기에 드래그)</div>
+          <div class="dropzone-sub">PNG, JPG, WEBP, GIF 지원 · 로컬 파일은 CORS 제한 없이 즉시 고화질 캡쳐됩니다</div>
+          <input type="file" id="mk-photo-file" accept="image/*" style="display:none;">
+        </div>
+
+        <div class="form-grid" style="margin-top:12px;">
+          <div class="field field--full">
+            <label class="field-label" for="mk-photo-url">
+              <span>또는 외부 이미지 URL 입력</span>
+              <span class="field-val">i.postimg.cc 등 CORS 허용 이미지 권장</span>
+            </label>
+            <input type="url" id="mk-photo-url" class="text-input" placeholder="https://i.postimg.cc/...">
+          </div>
+
+          <div class="field field--full">
+            <label class="field-label" for="mk-photo-width">
+              <span>이미지 가로 너비 선택</span>
+              <span id="mk-photo-width-val" class="field-val">67%</span>
+            </label>
+            <div class="width-preset-bar" id="mk-width-presets">
+              <button type="button" class="width-chip-btn is-active" data-width="67">67% (4명)</button>
+              <button type="button" class="width-chip-btn" data-width="68">68% (1명)</button>
+              <button type="button" class="width-chip-btn" data-width="76">76% (3명)</button>
+              <button type="button" class="width-chip-btn" data-width="77">77% (1명)</button>
+            </div>
+            <input type="range" id="mk-photo-width" class="range-input" min="60" max="77" step="1" value="67" style="margin-top:4px;">
+            <div class="compat-box" id="mk-compat-box">
+              <div class="compat-headline" id="mk-compat-headline"></div>
+              <div class="dragon-chips" id="mk-dragon-chips"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-photo-height">
+              <span>사진틀 세로 높이</span>
+              <span id="mk-photo-height-val" class="field-val">235px</span>
+            </label>
+            <input type="range" id="mk-photo-height" class="range-input" min="195" max="280" step="1" value="235">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-photo-zoom">
+              <span>이미지 확대 (프리뷰 휠 가능)</span>
+              <span id="mk-photo-zoom-val" class="field-val">100%</span>
+            </label>
+            <input type="range" id="mk-photo-zoom" class="range-input" min="70" max="250" step="1" value="100">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-photo-x">
+              <span>가로 이동 (프리뷰 드래그 가능)</span>
+              <span id="mk-photo-x-val" class="field-val">0px</span>
+            </label>
+            <input type="range" id="mk-photo-x" class="range-input" min="-240" max="240" step="1" value="0">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-photo-y">
+              <span>세로 이동 (프리뷰 드래그 가능)</span>
+              <span id="mk-photo-y-val" class="field-val">0px</span>
+            </label>
+            <input type="range" id="mk-photo-y" class="range-input" min="-240" max="240" step="1" value="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HEADER & RIGHT BANNER -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <div class="panel-title"><span class="panel-step">3</span>상단 헤더 &amp; 우측 인증 배너</div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="mk-org-title">상단 기관명</label>
+            <input type="text" id="mk-org-title" class="text-input" value="S.A.B.L.E">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-org-sub">상단 서브 타이틀</label>
+            <input type="text" id="mk-org-sub" class="text-input" value="AGENT IDENTIFICATION CARD">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-side-style">우측 배너 스타일</label>
+            <select id="mk-side-style" class="select-input">
+              <option value="shield">S.A.B.L.E 골드 방패</option>
+              <option value="kanji-shield">JDPA 육각 문자 방패</option>
+              <option value="reticle">POACHER 조준선 마크</option>
+              <option value="none">아이콘 없음 (텍스트만)</option>
+            </select>
+          </div>
+
+          <div class="field" id="mk-kanji-field" style="display:none;">
+            <label class="field-label" for="mk-shield-char">방패 안 문자 (1~2자)</label>
+            <input type="text" id="mk-shield-char" class="text-input" maxlength="2" value="龍">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-no-label">번호 상단 라벨</label>
+            <input type="text" id="mk-no-label" class="text-input" value="CORE NO.">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-no-value">번호 값</label>
+            <input type="text" id="mk-no-value" class="text-input" value="N.01">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-ver-top">인증 문구 1</label>
+            <input type="text" id="mk-ver-top" class="text-input" value="VERIFIED">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-ver-bot">인증 문구 2</label>
+            <input type="text" id="mk-ver-bot" class="text-input" value="IDENTITY">
+          </div>
+
+          <div class="field field--full" style="margin-top:4px;">
+            <span class="field-label" style="margin-bottom:4px;">장식 요소 표시</span>
+            <div class="check-grid">
+              <label class="check-label"><input type="checkbox" id="mk-opt-watermark" checked><span>배경 드래곤 워터마크</span></label>
+              <label class="check-label"><input type="checkbox" id="mk-opt-barcode" checked><span>하단 바코드</span></label>
+              <label class="check-label"><input type="checkbox" id="mk-opt-hazard"><span>상단 경고 테이프</span></label>
+              <label class="check-label"><input type="checkbox" id="mk-opt-chip"><span>우측 IC 칩</span></label>
+              <label class="check-label"><input type="checkbox" id="mk-opt-reddot"><span>상단 원형 심볼(●)</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CHARACTER MAIN & TABLE ROWS -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <div class="panel-title"><span class="panel-step">4</span>캐릭터 이름 · 소속 · 상세 프로필</div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="mk-char-name">캐릭터 이름 (타이틀)</label>
+            <input type="text" id="mk-char-name" class="text-input" value="AGENT NAME">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-name-font">
+              <span>이름 폰트</span>
+              <span id="mk-name-font-badge" class="affil-badge">S.A.B.L.E 본부 · POACHER</span>
+            </label>
+            <select id="mk-name-font" class="select-input">
+              <option value="georgia">영문 세리프 (Georgia) — S.A.B.L.E 본부 · POACHER</option>
+              <option value="serif-cjk">한·일 명조 (Noto Serif) — JDPA 일본지부 (소우마)</option>
+              <option value="sans">모던 고딕 (Pretendard) — 커스텀 자유 소속</option>
+            </select>
+            <div id="mk-name-font-desc" class="field-hint">S.A.B.L.E 본부(마하·시이카·페이첵·체인·콤마·조제·하콘) 및 POACHER(룰렌) 공식 폰트</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-dept-badge">소속 / 직책 배지</label>
+            <input type="text" id="mk-dept-badge" class="text-input" value="현장작전부 · 현장 1과">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mk-name-size">
+              <span>이름 글자 크기</span>
+              <span id="mk-name-size-val" class="field-val">30px</span>
+            </label>
+            <input type="range" id="mk-name-size" class="range-input" min="20" max="36" step="1" value="30">
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="field-label" style="margin-bottom:7px;">
+            <span>상세 항목 (⋮⋮ 드래그 또는 ↑↓ 버튼으로 순서 이동 · 삭제)</span>
+            <span class="field-val">'숨김' 체크 시 DRAG TO REVEAL</span>
+          </div>
+          <div id="mk-rows-list" class="rows-editor"></div>
+          <button id="mk-add-row-bottom-btn" class="add-row-dashed-btn" type="button">+ 새 상세 항목 줄 추가</button>
+        </div>
+
+        <div class="form-grid" style="margin-top:14px;padding-top:12px;border-top:1px solid #e3edf4;">
+          <div class="field">
+            <label class="field-label" for="mk-foot-top">하단 좌측 문구 1</label>
+            <input type="text" id="mk-foot-top" class="text-input" value="SABLE AGENCY">
+          </div>
+          <div class="field">
+            <label class="field-label" for="mk-foot-bot">하단 좌측 문구 2</label>
+            <input type="text" id="mk-foot-bot" class="text-input" value="AUTHORIZED PERSONNEL">
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT: STICKY LIVE PREVIEW & EXPORT -->
+    <aside id="maker-preview-stage" class="maker-preview-col">
+      <div class="maker-preview-header">
+        <span class="maker-preview-title">LIVE PREVIEW</span>
+        <button id="mk-stage-toggle" class="stage-bg-toggle" type="button">배경: 밝게</button>
+      </div>
+
+      <div id="maker-card-mount" class="maker-card-mount"></div>
+
+      <div class="maker-export-box">
+        <div class="field">
+          <label class="field-label" for="mk-filename" style="color:inherit;opacity:0.85;">저장 파일명 (.png)</label>
+          <input type="text" id="mk-filename" class="text-input" value="SABLE_AGENT_NAME_card.png">
+        </div>
+
+        <button id="mk-download-png-btn" class="capture-btn capture-btn--full" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <span id="mk-download-label">PNG로 캡쳐 저장</span>
+        </button>
+
+        <div class="maker-btn-row">
+          <button id="mk-copy-html-btn" class="secondary-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>HTML 코드 복사</span>
+          </button>
+          <button id="mk-add-gallery-btn" class="secondary-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>카드 목록 탭에 추가</span>
+          </button>
+        </div>
+
+        <div id="mk-export-status" class="capture-status" aria-live="polite"></div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  const TARGET_TOTAL = 9;
+  const EXPORT_SCALE = 3;
+  const BATCH_DELAY_MS = 400;
+  const BASE_CARD_LINE_HEIGHT = '1.6';
+  const WEBFONT_CSS_URLS = [
+    'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css',
+    'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Noto+Serif+JP:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap'
+  ];
+
+  const cardsGridEl = document.querySelector('.cards-grid');
+  const countBadgeEl = document.getElementById('agent-count-badge');
+  const navCountPillEl = document.getElementById('nav-count-pill');
+  const captureAllBtn = document.getElementById('capture-all-btn');
+  const captureAllLabel = document.getElementById('capture-all-label');
+  const batchStatusEl = document.getElementById('batch-status');
+
+  const imageDataUrlCache = new Map();
+  const fontFileDataUrlCache = new Map();
+  let parsedFontFacesPromise = null;
+
+  function getCardItems() {
+    return Array.from(cardsGridEl.querySelectorAll('.card-item'));
+  }
+
+  function updateSummaryCounts() {
+    const count = getCardItems().length;
+    const denom = Math.max(TARGET_TOTAL, count);
+    countBadgeEl.textContent = `${count} / ${denom}명`;
+    if (navCountPillEl) {
+      navCountPillEl.textContent = `${count}명`;
+    }
+    captureAllLabel.textContent = `전체 PNG 일괄 저장 (${count}장)`;
+  }
+
+  function setElStatus(el, message, isError = false) {
+    el.textContent = message;
+    el.classList.toggle('is-error', isError);
+  }
+
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function blobToDataURL(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('이미지 인코딩에 실패했습니다.'));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function waitForImage(img) {
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        return;
+      }
+      throw new Error('이미지가 로드되지 않았습니다: ' + img.src);
+    }
+    await new Promise((resolve, reject) => {
+      const onLoad = () => {
+        cleanup();
+        resolve();
+      };
+      const onError = () => {
+        cleanup();
+        reject(new Error('이미지를 불러오지 못했습니다: ' + img.src));
+      };
+      const cleanup = () => {
+        img.removeEventListener('load', onLoad);
+        img.removeEventListener('error', onError);
+      };
+      img.addEventListener('load', onLoad);
+      img.addEventListener('error', onError);
+    });
+  }
+
+  function drawImageToPngDataURL(img) {
+    const tempCanvas = document.createElement('canvas');
+    tempCanvas.width = img.naturalWidth;
+    tempCanvas.height = img.naturalHeight;
+    const ctx = tempCanvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    return tempCanvas.toDataURL('image/png');
+  }
+
+  async function imageToDataURL(img) {
+    const src = img.currentSrc || img.src;
+    if (!src || src.startsWith('data:')) {
+      return src;
+    }
+
+    const isGif = /\.gif(?:$|[?#])/i.test(src);
+    if (!isGif && imageDataUrlCache.has(src)) {
+      return imageDataUrlCache.get(src);
+    }
+
+    await waitForImage(img);
+
+    if (isGif) {
+      try {
+        return drawImageToPngDataURL(img);
+      } catch (_) {}
+    }
+
+    const fetchModes = [{ mode: 'cors' }, { mode: 'cors', cache: 'reload' }];
+    for (const opts of fetchModes) {
+      try {
+        const response = await fetch(src, opts);
+        if (response.ok) {
+          const blob = await response.blob();
+          const dataUrl = await blobToDataURL(blob);
+          if (!isGif) {
+            imageDataUrlCache.set(src, dataUrl);
+          }
+          return dataUrl;
+        }
+      } catch (_) {}
+    }
+
+    const dataUrl = drawImageToPngDataURL(img);
+    if (!isGif) {
+      imageDataUrlCache.set(src, dataUrl);
+    }
+    return dataUrl;
+  }
+
+  function traceRoundedRect(ctx, x, y, width, height, radii) {
+    if (typeof ctx.roundRect === 'function') {
+      ctx.beginPath();
+      ctx.roundRect(x, y, width, height, radii);
+      ctx.closePath();
+      return;
+    }
+    const [tl, tr, br, bl] = radii;
+    ctx.beginPath();
+    ctx.moveTo(x + tl, y);
+    ctx.arcTo(x + width, y, x + width, y + height, tr);
+    ctx.arcTo(x + width, y + height, x, y + height, br);
+    ctx.arcTo(x, y + height, x, y, bl);
+    ctx.arcTo(x, y, x + width, y, tl);
+    ctx.closePath();
+  }
+
+  function getCornerRadii(computedStyle, scale) {
+    const parseRadius = (prop) => {
+      const val = parseFloat(computedStyle.getPropertyValue(prop));
+      return Number.isFinite(val) ? val * scale : 0;
+    };
+    return [
+      parseRadius('border-top-left-radius'),
+      parseRadius('border-top-right-radius'),
+      parseRadius('border-bottom-right-radius'),
+      parseRadius('border-bottom-left-radius')
+    ];
+  }
+
+  function parseUnicodeRange(rangeStr) {
+    if (!rangeStr) return null;
+    const ranges = [];
+    const parts = rangeStr.split(',');
+    for (const raw of parts) {
+      const token = raw.trim().replace(/^U\+/i, '');
+      if (!token) continue;
+      if (token.includes('?')) {
+        const start = parseInt(token.replace(/\?/g, '0'), 16);
+        const end = parseInt(token.replace(/\?/g, 'f'), 16);
+        if (!Number.isNaN(start) && !Number.isNaN(end)) {
+          ranges.push([start, end]);
+        }
+      } else if (token.includes('-')) {
+        const [a, b] = token.split('-');
+        const start = parseInt(a, 16);
+        const end = parseInt(b, 16);
+        if (!Number.isNaN(start) && !Number.isNaN(end)) {
+          ranges.push([start, end]);
+        }
+      } else {
+        const cp = parseInt(token, 16);
+        if (!Number.isNaN(cp)) {
+          ranges.push([cp, cp]);
+        }
+      }
+    }
+    return ranges.length > 0 ? ranges : null;
+  }
+
+  function parseFontWeightRange(weightStr) {
+    if (!weightStr) return [400, 400];
+    const clean = weightStr.trim().toLowerCase();
+    if (clean === 'normal') return [400, 400];
+    if (clean === 'bold') return [700, 700];
+    const nums = clean.split(/\s+/).map((n) => parseInt(n, 10)).filter((n) => !Number.isNaN(n));
+    if (nums.length === 1) return [nums[0], nums[0]];
+    if (nums.length >= 2) return [Math.min(nums[0], nums[1]), Math.max(nums[0], nums[1])];
+    return [400, 400];
+  }
+
+  function parseFontFacesFromCss(cssText, baseUrl) {
+    const entries = [];
+    const blockRegex = /@font-face\s*\{([^}]+)\}/gi;
+    let match;
+    while ((match = blockRegex.exec(cssText)) !== null) {
+      const body = match[1];
+      const familyMatch = body.match(/font-family\s*:\s*([^;}]+)/i);
+      const srcMatch = body.match(/src\s*:\s*([^;}]+)/i);
+      if (!familyMatch || !srcMatch) continue;
+
+      const familyDisplay = familyMatch[1].trim().replace(/^['"]|['"]$/g, '');
+      const familyKey = familyDisplay.toLowerCase();
+
+      const woff2Match =
+        srcMatch[1].match(/url\(\s*(['"]?)([^'")]+)\1\s*\)\s*format\(\s*['"]woff2(?:-variations)?['"]\s*\)/i) ||
+        srcMatch[1].match(/url\(\s*(['"]?)([^'")?#]+\.woff2(?:[^'")]+)?)\1\s*\)/i);
+      if (!woff2Match) continue;
+
+      let resolvedUrl;
+      try {
+        resolvedUrl = new URL(woff2Match[2].trim(), baseUrl).href;
+      } catch (_) {
+        continue;
+      }
+
+      const weightMatch = body.match(/font-weight\s*:\s*([^;}]+)/i);
+      const styleMatch = body.match(/font-style\s*:\s*([^;}]+)/i);
+      const rangeMatch = body.match(/unicode-range\s*:\s*([^;}]+)/i);
+
+      const rawWeight = weightMatch ? weightMatch[1].trim() : '400';
+      const [minWeight, maxWeight] = parseFontWeightRange(rawWeight);
+      const style = styleMatch ? styleMatch[1].trim().toLowerCase() : 'normal';
+      const rawUnicodeRange = rangeMatch ? rangeMatch[1].trim() : '';
+
+      entries.push({
+        familyDisplay,
+        familyKey,
+        rawWeight,
+        minWeight,
+        maxWeight,
+        style,
+        url: resolvedUrl,
+        rawUnicodeRange,
+        ranges: parseUnicodeRange(rawUnicodeRange)
+      });
+    }
+    return entries;
+  }
+
+  async function getWebFontFaceIndex() {
+    if (!parsedFontFacesPromise) {
+      parsedFontFacesPromise = (async () => {
+        const byFamily = new Map();
+        await Promise.all(
+          WEBFONT_CSS_URLS.map(async (cssUrl) => {
+            try {
+              const res = await fetch(cssUrl, { mode: 'cors' });
+              if (!res.ok) return;
+              const cssText = await res.text();
+              const parsed = parseFontFacesFromCss(cssText, cssUrl);
+              for (const entry of parsed) {
+                if (!byFamily.has(entry.familyKey)) {
+                  byFamily.set(entry.familyKey, []);
+                }
+                byFamily.get(entry.familyKey).push(entry);
+              }
+            } catch (_) {}
+          })
+        );
+        return byFamily;
+      })();
+    }
+    return parsedFontFacesPromise;
+  }
+
+  function codePointInRanges(cp, ranges) {
+    if (!ranges) return true;
+    for (let i = 0; i < ranges.length; i++) {
+      if (cp >= ranges[i][0] && cp <= ranges[i][1]) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function selectMatchingFaceForWeight(faces, targetWeight, targetStyle) {
+    const styleMatched = faces.filter((f) => f.style === targetStyle);
+    const pool = styleMatched.length > 0 ? styleMatched : faces;
+    const exact = pool.filter((f) => targetWeight >= f.minWeight && targetWeight <= f.maxWeight);
+    if (exact.length > 0) return exact;
+
+    let bestDist = Infinity;
+    let bestWeight = null;
+    for (const f of pool) {
+      const mid = (f.minWeight + f.maxWeight) / 2;
+      const dist = Math.abs(mid - targetWeight);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestWeight = f.rawWeight;
+      }
+    }
+    return pool.filter((f) => f.rawWeight === bestWeight);
+  }
+
+  async function fetchFontAsDataURL(url) {
+    if (fontFileDataUrlCache.has(url)) {
+      return fontFileDataUrlCache.get(url);
+    }
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) {
+      throw new Error('폰트 파일을 가져오지 못했습니다: ' + url);
+    }
+    const blob = await res.blob();
+    const dataUrl = await blobToDataURL(blob);
+    fontFileDataUrlCache.set(url, dataUrl);
+    return dataUrl;
+  }
+
+  async function buildEmbeddedFontCssForCard(card) {
+    const byFamily = await getWebFontFaceIndex();
+    if (!byFamily || byFamily.size === 0) return '';
+
+    const matchedByUrl = new Map();
+    const elementStyleCache = new Map();
+    const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+    let node;
+
+    while ((node = walker.nextNode())) {
+      const text = node.nodeValue;
+      if (!text || !text.trim()) continue;
+      const el = node.parentElement;
+      if (!el) continue;
+
+      let meta = elementStyleCache.get(el);
+      if (!meta) {
+        const cs = window.getComputedStyle(el);
+        const families = cs.fontFamily
+          .split(',')
+          .map((f) => f.trim().replace(/^['"]|['"]$/g, '').toLowerCase())
+          .filter(Boolean);
+        const weight = parseInt(cs.fontWeight, 10) || 400;
+        const style = (cs.fontStyle || 'normal').toLowerCase();
+        meta = { families, weight, style };
+        elementStyleCache.set(el, meta);
+      }
+
+      for (const ch of text) {
+        if (/\s/.test(ch)) continue;
+        const cp = ch.codePointAt(0);
+        for (const fam of meta.families) {
+          const famFaces = byFamily.get(fam);
+          if (!famFaces) continue;
+          const weightFaces = selectMatchingFaceForWeight(famFaces, meta.weight, meta.style);
+          let foundInFamily = false;
+          for (const face of weightFaces) {
+            if (codePointInRanges(cp, face.ranges)) {
+              matchedByUrl.set(face.url, face);
+              foundInFamily = true;
+            }
+          }
+          if (foundInFamily) break;
+        }
+      }
+    }
+
+    if (matchedByUrl.size === 0) return '';
+
+    const rules = await Promise.all(
+      Array.from(matchedByUrl.values()).map(async (face) => {
+        try {
+          const dataUrl = await fetchFontAsDataURL(face.url);
+          const rangeDecl = face.rawUnicodeRange ? `unicode-range:${face.rawUnicodeRange};` : '';
+          return `@font-face{font-family:'${face.familyDisplay}';font-style:${face.style};font-weight:${face.rawWeight};font-display:block;src:url(${dataUrl}) format('woff2');${rangeDecl}}`;
+        } catch (_) {
+          return '';
+        }
+      })
+    );
+
+    return rules.filter(Boolean).join('\n');
+  }
+
+  async function renderCardToPngBlob(card) {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+
+    const origImages = Array.from(card.querySelectorAll('img'));
+    const [dataUrls, embeddedFontCss] = await Promise.all([
+      Promise.all(origImages.map(imageToDataURL)),
+      buildEmbeddedFontCssForCard(card)
+    ]);
+
+    const rect = card.getBoundingClientRect();
+    const cardWidth = rect.width;
+    const cardHeight = rect.height;
+    const computed = window.getComputedStyle(card);
+    const bodyComputed = window.getComputedStyle(document.body);
+
+    const clone = card.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[data-live-photo]').forEach((el) => el.removeAttribute('data-live-photo'));
+    const clonedImages = Array.from(clone.querySelectorAll('img'));
+    clonedImages.forEach((img, index) => {
+      img.removeAttribute('crossorigin');
+      img.setAttribute('src', dataUrls[index]);
+    });
+
+    clone.style.margin = '0';
+    clone.style.width = cardWidth + 'px';
+    clone.style.maxWidth = 'none';
+    clone.style.boxShadow = 'none';
+
+    const xhtmlRoot = document.createElement('div');
+    xhtmlRoot.style.margin = '0';
+    xhtmlRoot.style.padding = '0';
+    xhtmlRoot.style.width = cardWidth + 'px';
+    xhtmlRoot.style.height = cardHeight + 'px';
+    xhtmlRoot.style.background = 'transparent';
+    xhtmlRoot.style.fontFamily = computed.fontFamily || bodyComputed.fontFamily;
+    xhtmlRoot.style.fontSize = computed.fontSize || bodyComputed.fontSize;
+    xhtmlRoot.style.lineHeight = BASE_CARD_LINE_HEIGHT;
+    xhtmlRoot.style.webkitFontSmoothing = 'antialiased';
+    xhtmlRoot.appendChild(clone);
+
+    let serialized = new XMLSerializer().serializeToString(xhtmlRoot);
+    if (!/^<div\b[^>]*\bxmlns=/.test(serialized)) {
+      serialized = serialized.replace(/^<div\b/, '<div xmlns="http://www.w3.org/1999/xhtml"');
+    }
+
+    const pixelWidth = Math.round(cardWidth * EXPORT_SCALE);
+    const pixelHeight = Math.round(cardHeight * EXPORT_SCALE);
+    const defsBlock = embeddedFontCss
+      ? `<defs><style type="text/css"><![CDATA[\n${embeddedFontCss}\n]]></style></defs>`
+      : '';
+
+    const svgString =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${pixelWidth}" height="${pixelHeight}" viewBox="0 0 ${cardWidth} ${cardHeight}" preserveAspectRatio="none">` +
+      defsBlock +
+      `<foreignObject x="0" y="0" width="${cardWidth}" height="${cardHeight}">${serialized}</foreignObject>` +
+      `</svg>`;
+
+    const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+
+    const svgImg = new Image();
+    await new Promise((resolve, reject) => {
+      svgImg.onload = () => resolve();
+      svgImg.onerror = () => reject(new Error('SVG 렌더링에 실패했습니다.'));
+      svgImg.src = svgDataUrl;
+    });
+
+    if (typeof svgImg.decode === 'function') {
+      try {
+        await svgImg.decode();
+      } catch (_) {}
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = pixelWidth;
+    canvas.height = pixelHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, pixelWidth, pixelHeight);
+
+    const radii = getCornerRadii(computed, EXPORT_SCALE);
+    ctx.save();
+    traceRoundedRect(ctx, 0, 0, pixelWidth, pixelHeight, radii);
+    ctx.clip();
+    ctx.drawImage(svgImg, 0, 0, pixelWidth, pixelHeight);
+    ctx.restore();
+
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (blob) {
+          resolve(blob);
+        } else {
+          reject(new Error('PNG 파일 생성에 실패했습니다.'));
+        }
+      }, 'image/png');
+    });
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function captureCardItem(item) {
+    const cardEl = item.querySelector('.capture-card');
+    const btnEl = item.querySelector('.js-capture-one');
+    const labelEl = item.querySelector('.js-btn-label');
+    const statusEl = item.querySelector('.js-card-status');
+    const filename = item.dataset.filename || 'SABLE_card.png';
+    const defaultLabel = labelEl.dataset.defaultLabel || labelEl.textContent;
+    labelEl.dataset.defaultLabel = defaultLabel;
+
+    btnEl.disabled = true;
+    labelEl.textContent = '캡쳐 생성 중...';
+    setElStatus(statusEl, '');
+
+    try {
+      const pngBlob = await renderCardToPngBlob(cardEl);
+      downloadBlob(pngBlob, filename);
+      setElStatus(statusEl, `저장 완료 (${filename})`);
+      return true;
+    } catch (err) {
+      console.error(err);
+      setElStatus(statusEl, '캡쳐 실패: ' + (err && err.message ? err.message : '알 수 없는 오류'), true);
+      return false;
+    } finally {
+      btnEl.disabled = false;
+      labelEl.textContent = defaultLabel;
+    }
+  }
+
+  let isBatchRunning = false;
+
+  function bindCardItemCapture(item) {
+    const btnEl = item.querySelector('.js-capture-one');
+    if (btnEl && !btnEl.dataset.bound) {
+      btnEl.dataset.bound = '1';
+      btnEl.addEventListener('click', () => {
+        if (!isBatchRunning) {
+          captureCardItem(item);
+        }
+      });
+    }
+  }
+
+  getCardItems().forEach(bindCardItemCapture);
+
+  captureAllBtn.addEventListener('click', async () => {
+    const items = getCardItems();
+    const total = items.length;
+    if (total === 0 || isBatchRunning) return;
+
+    isBatchRunning = true;
+    captureAllBtn.disabled = true;
+    const singleBtns = items.map((item) => item.querySelector('.js-capture-one')).filter(Boolean);
+    singleBtns.forEach((btn) => { btn.disabled = true; });
+    setElStatus(batchStatusEl, `0 / ${total} 저장 중...`);
+
+    let succeeded = 0;
+    try {
+      for (let i = 0; i < total; i++) {
+        captureAllLabel.textContent = `일괄 저장 중... (${i + 1}/${total})`;
+        setElStatus(batchStatusEl, `${items[i].dataset.agent || (i + 1) + '번'} 캡쳐 중... (${i + 1}/${total})`);
+        const ok = await captureCardItem(items[i]);
+        if (ok) succeeded++;
+        singleBtns.forEach((btn) => { btn.disabled = true; });
+        if (i < total - 1) {
+          await sleep(BATCH_DELAY_MS);
+        }
+      }
+    } finally {
+      isBatchRunning = false;
+      captureAllBtn.disabled = false;
+      singleBtns.forEach((btn) => { btn.disabled = false; });
+      updateSummaryCounts();
+    }
+
+    if (succeeded === total) {
+      setElStatus(batchStatusEl, `총 ${succeeded}장 모두 저장되었습니다.`);
+    } else {
+      setElStatus(batchStatusEl, `${succeeded} / ${total}장 저장 완료 (일부 실패)`, true);
+    }
+  });
+
+  updateSummaryCounts();
+
+  /* ==================== TAB NAVIGATION ==================== */
+  const tabBtnGallery = document.getElementById('tab-btn-gallery');
+  const tabBtnMaker = document.getElementById('tab-btn-maker');
+  const tabPanelGallery = document.getElementById('tab-gallery');
+  const tabPanelMaker = document.getElementById('tab-maker');
+
+  function activateTab(tabName) {
+    const isGallery = tabName === 'gallery';
+    tabBtnGallery.classList.toggle('is-active', isGallery);
+    tabBtnGallery.setAttribute('aria-selected', String(isGallery));
+    tabPanelGallery.classList.toggle('is-active', isGallery);
+
+    tabBtnMaker.classList.toggle('is-active', !isGallery);
+    tabBtnMaker.setAttribute('aria-selected', String(!isGallery));
+    tabPanelMaker.classList.toggle('is-active', !isGallery);
+  }
+
+  tabBtnGallery.addEventListener('click', () => activateTab('gallery'));
+  tabBtnMaker.addEventListener('click', () => activateTab('maker'));
+
+  /* ==================== DIY CARD MAKER ==================== */
+  const SHIELD_IMG_URL = 'https://i.postimg.cc/NFcpXrgg/sable-gold-shield-matched-design.png';
+  const WATERMARK_IMG_URL = 'https://i.postimg.cc/PqN3sySJ/gihahagjeog-yong-munjang-logo-nabjagemblem.png';
+  const HAZARD_GIF_URL = 'https://i.postimg.cc/hjg25B8x/hazard-tape.gif';
+
+  const PLACEHOLDER_PHOTO_DATA_URL =
+    'data:image/svg+xml;charset=utf-8,' +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360">` +
+      `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#243746"/><stop offset="100%" stop-color="#13202a"/></linearGradient></defs>` +
+      `<rect width="320" height="360" fill="url(#g)"/>` +
+      `<circle cx="160" cy="128" r="52" fill="#3a566b" opacity="0.72"/>` +
+      `<path d="M64 332c10-64 50-98 96-98s86 34 96 98" fill="#3a566b" opacity="0.72"/>` +
+      `<text x="160" y="324" text-anchor="middle" fill="#8fb1c9" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">UPLOAD PHOTO</text>` +
+      `</svg>`
+    );
+
+  const BARCODE_WIDTHS = [3, 1, 4, 2, 1, 5, 2, 3, 1, 4, 2, 5, 1, 3, 2, 4];
+
+  const DRAGON_WIDTH_LIST = [
+    { name: '마하', code: 'MACH', width: 67 },
+    { name: '시이카', code: 'SHIIKA', width: 68 },
+    { name: '페이첵', code: 'PAYCHECK', width: 67 },
+    { name: '체인', code: 'CHAIN', width: 76 },
+    { name: '콤마', code: 'COMMA', width: 67 },
+    { name: '조제', code: 'JOJE', width: 67 },
+    { name: '룰렌', code: 'LULLEN', width: 76 },
+    { name: '하콘', code: 'HAKON', width: 76 },
+    { name: '소우마', code: '桐生 颯磨', width: 77 }
+  ];
+
+  const COMPAT_DRAGONS_BY_WIDTH = {
+    67: ['마하 (MACH)', '페이첵 (PAYCHECK)', '콤마 (COMMA)', '조제 (JOJE)'],
+    68: ['시이카 (SHIIKA)'],
+    76: ['체인 (CHAIN)', '룰렌 (LULLEN)', '하콘 (HAKON)'],
+    77: ['소우마 (桐生 颯磨)']
+  };
+
+  const NAME_FONT_AFFIL_INFO = {
+    georgia: {
+      badge: 'S.A.B.L.E 본부 · POACHER',
+      badgeClass: 'affil-badge',
+      desc: 'S.A.B.L.E 본부(마하·시이카·페이첵·체인·콤마·조제·하콘) 및 POACHER 밀렵꾼(룰렌) 공식 영문 폰트'
+    },
+    'serif-cjk': {
+      badge: 'JDPA × SABLE 일본지부',
+      badgeClass: 'affil-badge is-jdpa',
+      desc: 'JDPA 일본지부 국제협력요원(소우마 · 桐生 颯磨) 공식 명조체 · 한자/한글 이름에 적합'
+    },
+    sans: {
+      badge: '커스텀 자유 소속',
+      badgeClass: 'affil-badge is-custom',
+      desc: '기존 소속 외 커스텀 카드용 깔끔한 현대식 고딕(Pretendard) 타이틀'
+    }
+  };
+
+  const THEME_DEFAULTS = {
+    sable: {
+      orgTitle: 'S.A.B.L.E',
+      orgSub: 'AGENT IDENTIFICATION CARD',
+      sideStyle: 'shield',
+      shieldChar: '龍',
+      noLabel: 'CORE NO.',
+      noValue: 'N.01',
+      verTop: 'VERIFIED',
+      verBot: 'IDENTITY',
+      photoWidth: 67,
+      photoHeight: 235,
+      watermark: true,
+      barcode: true,
+      hazard: false,
+      chip: false,
+      reddot: false,
+      charName: 'AGENT NAME',
+      nameFont: 'georgia',
+      nameSize: 30,
+      deptBadge: '현장작전부 · 현장 1과',
+      footTop: 'SABLE AGENCY',
+      footBot: 'AUTHORIZED PERSONNEL',
+      filePrefix: 'SABLE',
+      rows: [
+        { label: 'SPECIES', value: '전기계 드래곤 · ELECTRIC DRAGON', hidden: false },
+        { label: 'AGE / SEX', value: '25세 / Male', hidden: false },
+        { label: 'HEIGHT', value: '185cm', hidden: false },
+        { label: 'BIRTHDAY', value: '1월 1일', hidden: false },
+        { label: 'BLANK DAY', value: '매달 15일', hidden: true }
+      ]
+    },
+    poacher: {
+      orgTitle: 'POACHER DOSSIER',
+      orgSub: 'CLASSIFIED INTELLIGENCE',
+      sideStyle: 'reticle',
+      shieldChar: '龍',
+      noLabel: 'SUBJECT\nFILE',
+      noValue: 'FILE NO. 01',
+      verTop: 'VERIFIED',
+      verBot: 'IDENTITY',
+      photoWidth: 76,
+      photoHeight: 235,
+      watermark: false,
+      barcode: false,
+      hazard: true,
+      chip: false,
+      reddot: false,
+      charName: 'CODENAME',
+      nameFont: 'georgia',
+      nameSize: 30,
+      deptBadge: 'POACHER EXECUTIVE',
+      footTop: 'INTELLIGENCE ARCHIVE',
+      footBot: 'SUBJECT UNDER SURVEILLANCE',
+      filePrefix: 'POACHER',
+      rows: [
+        { label: 'SPECIES', value: '수면형 드래곤 · SLEEP DRAGON', hidden: false },
+        { label: 'AGE / SEX', value: '27세 / Male', hidden: false },
+        { label: 'HEIGHT', value: '190cm', hidden: false },
+        { label: 'BIRTHDAY', value: 'UNKNOWN', hidden: false },
+        { label: 'BLANK DAY', value: 'UNKNOWN', hidden: false }
+      ]
+    },
+    jdpa: {
+      orgTitle: '日本龍族保護庁',
+      orgSub: 'JDPA × SABLE · AGENT ID',
+      sideStyle: 'kanji-shield',
+      shieldChar: '龍',
+      noLabel: 'AGENT NO.',
+      noValue: 'N.12',
+      verTop: 'VERIFIED',
+      verBot: 'IDENTITY',
+      photoWidth: 77,
+      photoHeight: 235,
+      watermark: true,
+      barcode: true,
+      hazard: false,
+      chip: true,
+      reddot: true,
+      charName: '桐生 颯磨',
+      nameFont: 'serif-cjk',
+      nameSize: 30,
+      deptBadge: '国際協力要員 · 日本支部',
+      footTop: 'JDPA × SABLE',
+      footBot: 'AUTHORIZED PERSONNEL',
+      filePrefix: 'JDPA',
+      rows: [
+        { label: 'SPECIES', value: '風龍 · WIND DRAGON', hidden: false },
+        { label: 'AGE / SEX', value: '26歳 / 男性', hidden: false },
+        { label: 'HEIGHT', value: '188cm', hidden: false },
+        { label: 'BIRTHDAY', value: '7月4日', hidden: false },
+        { label: 'BLANK DAY', value: '毎月16日', hidden: true }
+      ]
+    }
+  };
+
+  const makerState = {
+    theme: 'sable',
+    customColorEnabled: false,
+    customSurface: 'light',
+    customPrimary: '#235477',
+    customAccent: '#00e5ff',
+    photoSrc: PLACEHOLDER_PHOTO_DATA_URL,
+    photoNaturalW: 320,
+    photoNaturalH: 360,
+    photoZoom: 100,
+    photoPanX: 0,
+    photoPanY: 0,
+    filenameDirty: false,
+    ... structuredClonePreset('sable')
+  };
+
+  function structuredClonePreset(themeKey) {
+    const src = THEME_DEFAULTS[themeKey] || THEME_DEFAULTS.sable;
+    return {
+      orgTitle: src.orgTitle,
+      orgSub: src.orgSub,
+      sideStyle: src.sideStyle,
+      shieldChar: src.shieldChar,
+      noLabel: src.noLabel,
+      noValue: src.noValue,
+      verTop: src.verTop,
+      verBot: src.verBot,
+      photoWidth: src.photoWidth,
+      photoHeight: src.photoHeight,
+      watermark: src.watermark,
+      barcode: src.barcode,
+      hazard: src.hazard,
+      chip: src.chip,
+      reddot: src.reddot,
+      charName: src.charName,
+      nameFont: src.nameFont,
+      nameSize: src.nameSize,
+      deptBadge: src.deptBadge,
+      footTop: src.footTop,
+      footBot: src.footBot,
+      filePrefix: src.filePrefix,
+      rows: src.rows.map((r) => ({ ...r }))
+    };
+  }
+
+  function getPhotoImgStyle(st) {
+    const framePxW = 328 * (Number(st.photoWidth) / 100);
+    const framePxH = Number(st.photoHeight) || 235;
+    const imgRatio = st.photoNaturalW && st.photoNaturalH ? st.photoNaturalW / st.photoNaturalH : 320 / 360;
+    const frameRatio = framePxW / framePxH;
+    const sizeDecl = imgRatio > frameRatio
+      ? 'width:auto;height:100%;max-width:none;max-height:none;'
+      : 'width:100%;height:auto;max-width:none;max-height:none;';
+    const panX = Math.round(Number(st.photoPanX) || 0);
+    const panY = Math.round(Number(st.photoPanY) || 0);
+    const scaleVal = (Number(st.photoZoom) || 100) / 100;
+    const scalePart = scaleVal !== 1 ? ` scale(${scaleVal.toFixed(2)})` : '';
+    return `position:absolute;top:50%;left:50%;${sizeDecl}transform:translate(calc(-50% + ${panX}px),calc(-50% + ${panY}px))${scalePart};transform-origin:center center;display:block;pointer-events:none;user-select:none;`;
+  }
+
+  function computeDefaultPanYForImage(natW, natH, photoWidth, photoHeight) {
+    if (!natW || !natH) return 0;
+    const framePxW = 328 * (Number(photoWidth) / 100);
+    const framePxH = Number(photoHeight) || 235;
+    const imgRatio = natW / natH;
+    const frameRatio = framePxW / framePxH;
+    if (imgRatio < frameRatio) {
+      const renderedH = framePxW / imgRatio;
+      const slackY = Math.max(0, renderedH - framePxH);
+      return Math.max(-240, Math.min(240, Math.round(slackY * 0.28)));
+    }
+    return 0;
+  }
+
+  function probeImageNaturalSize(src) {
+    return new Promise((resolve) => {
+      if (!src) {
+        resolve({ w: 320, h: 360 });
+        return;
+      }
+      const im = new Image();
+      im.onload = () => resolve({ w: im.naturalWidth || 320, h: im.naturalHeight || 360 });
+      im.onerror = () => resolve({ w: 320, h: 360 });
+      im.src = src;
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function hexToRgb(hex) {
+    const clean = String(hex || '#235477').replace('#', '');
+    const full = clean.length === 3
+      ? clean.split('').map((c) => c + c).join('')
+      : clean.padEnd(6, '0').slice(0, 6);
+    const num = parseInt(full, 16);
+    return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+  }
+
+  function rgbToHex(r, g, b) {
+    const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+    return '#' + [clamp(r), clamp(g), clamp(b)].map((v) => v.toString(16).padStart(2, '0')).join('');
+  }
+
+  function mixHex(hexA, hexB, weightB) {
+    const a = hexToRgb(hexA);
+    const b = hexToRgb(hexB);
+    const w = Math.max(0, Math.min(1, weightB));
+    return rgbToHex(
+      a[0] * (1 - w) + b[0] * w,
+      a[1] * (1 - w) + b[1] * w,
+      a[2] * (1 - w) + b[2] * w
+    );
+  }
+
+  function rgbaFromHex(hex, alpha) {
+    const [r, g, b] = hexToRgb(hex);
+    return `rgba(${r},${g},${b},${alpha})`;
+  }
+
+  function resolvePalette(st) {
+    if (st.customColorEnabled) {
+      const p = st.customPrimary;
+      const a = st.customAccent;
+      const pLight = mixHex(p, '#ffffff', 0.22);
+      const pDark = mixHex(p, '#060a0f', 0.42);
+      const pDeep = mixHex(p, '#05070a', 0.68);
+      if (st.customSurface === 'dark') {
+        return {
+          cardBg: 'linear-gradient(145deg,#17191c 0%,#0d0e10 70%,#141416 100%)',
+          cardBorder: mixHex(p, '#626267', 0.65),
+          cardShadow: '0 9px 26px rgba(0,0,0,.45)',
+          textColor: '#e9e7e7',
+          bannerBg: `linear-gradient(165deg,${pLight} 0%,${p} 55%,${pDeep} 100%)`,
+          bannerHeight: st.hazard ? '53%' : '52%',
+          bannerZ: st.hazard ? '0' : '2',
+          dividerColor: a,
+          dividerWidth: st.theme === 'jdpa' ? '2px' : '1px',
+          dividerOpacity: '.85',
+          orgColor: '#eceef2',
+          subColor: '#9aa3ad',
+          dotColor: a,
+          photoBg: '#1e2126',
+          photoBorder: mixHex(p, '#4d4d53', 0.6),
+          cornerColor: mixHex(a, '#ffffff', 0.45),
+          sideLabelColor: mixHex(a, '#ffffff', 0.62),
+          sideNoColor: '#ffffff',
+          sideLineColor: rgbaFromHex(mixHex(a, '#ffffff', 0.5), 0.65),
+          verifiedColor: '#ffffff',
+          identityColor: mixHex(a, '#ffffff', 0.65),
+          reticleColor: mixHex(a, '#ffffff', 0.45),
+          nameColor: '#f3f5f8',
+          deptBg: `linear-gradient(90deg,${p},${pDark})`,
+          deptColor: '#ffffff',
+          tableTopBorder: '#464a52',
+          tableRowBorder: '#32353b',
+          labelBg: '#23262b',
+          labelColor: mixHex(pLight, '#c9d1d9', 0.55),
+          valColor: '#e6eaef',
+          revealHintColor: '#7b848f',
+          footerTitleColor: mixHex(pLight, '#ffffff', 0.3),
+          footerSubColor: '#6f7782',
+          barcodeColor: '#cfd6df',
+          bottomBarBg: `linear-gradient(90deg,${pDeep},${a} 55%,${pDeep})`
+        };
+      }
+      return {
+        cardBg: 'linear-gradient(145deg,#ffffff 0%,#f7fafd 70%,#edf3f8 100%)',
+        cardBorder: mixHex(p, '#c8d6e0', 0.65),
+        cardShadow: '0 9px 26px rgba(0,0,0,.25)',
+        textColor: pDark,
+        bannerBg: `linear-gradient(180deg,${pLight} 0%,${p} 55%,${pDark} 80%,${pDeep} 100%)`,
+        bannerHeight: st.hazard ? '53%' : '52%',
+        bannerZ: st.hazard ? '0' : '2',
+        dividerColor: a,
+        dividerWidth: st.theme === 'jdpa' ? '2px' : '1px',
+        dividerOpacity: '1',
+        orgColor: pDark,
+        subColor: mixHex(p, '#8fa3b3', 0.65),
+        dotColor: a,
+        photoBg: '#1b242b',
+        photoBorder: mixHex(p, '#bfd0dc', 0.65),
+        cornerColor: mixHex(a, '#ffffff', 0.55),
+        sideLabelColor: mixHex(a, '#ffffff', 0.72),
+        sideNoColor: '#ffffff',
+        sideLineColor: rgbaFromHex('#ffffff', 0.65),
+        verifiedColor: '#ffffff',
+        identityColor: mixHex(a, '#ffffff', 0.72),
+        reticleColor: mixHex(a, '#ffffff', 0.55),
+        nameColor: pDeep,
+        deptBg: `linear-gradient(90deg,${pDark},${pLight})`,
+        deptColor: '#ffffff',
+        tableTopBorder: mixHex(p, '#cbd8e2', 0.72),
+        tableRowBorder: mixHex(p, '#dde7ef', 0.8),
+        labelBg: rgbaFromHex(mixHex(p, '#ffffff', 0.86), 0.94),
+        labelColor: p,
+        valColor: pDark,
+        revealHintColor: mixHex(p, '#b5c3ce', 0.75),
+        footerTitleColor: p,
+        footerSubColor: mixHex(p, '#93a6b5', 0.7),
+        barcodeColor: pDark,
+        bottomBarBg: `linear-gradient(90deg,${pDark},${mixHex(a, pLight, 0.4)} 55%,${pDark})`
+      };
+    }
+
+    if (st.theme === 'poacher') {
+      return {
+        cardBg: 'linear-gradient(145deg,#17191c 0%,#0d0e10 70%,#141416 100%)',
+        cardBorder: '#626267',
+        cardShadow: '0 9px 26px rgba(0,0,0,.45)',
+        textColor: '#e9e7e7',
+        bannerBg: 'linear-gradient(160deg,#72282b,#45191c 65%,#231315)',
+        bannerHeight: '53%',
+        bannerZ: '0',
+        dividerColor: '#8e3b3e',
+        dividerWidth: '1px',
+        dividerOpacity: '.7',
+        orgColor: '#e2dada',
+        subColor: '#9b9696',
+        dotColor: '#b93643',
+        photoBg: '#202126',
+        photoBorder: '#4d4d53',
+        cornerColor: '#c1b7b7',
+        sideLabelColor: '#e4b5b5',
+        sideNoColor: '#cba4a4',
+        sideLineColor: '#b77b7b',
+        verifiedColor: '#f8e7e7',
+        identityColor: '#cba4a4',
+        reticleColor: '#d7a1a1',
+        nameColor: '#f2eded',
+        deptBg: 'linear-gradient(90deg,#782c30,#401a1e)',
+        deptColor: '#f8e7e7',
+        tableTopBorder: '#49474a',
+        tableRowBorder: '#343337',
+        labelBg: '#242427',
+        labelColor: '#a9a3a6',
+        valColor: '#e4e0e0',
+        revealHintColor: '#7a767c',
+        footerTitleColor: '#9d6669',
+        footerSubColor: '#68666b',
+        barcodeColor: '#cba4a4',
+        bottomBarBg: 'linear-gradient(90deg,#251416,#792e32 55%,#251416)'
+      };
+    }
+
+    if (st.theme === 'jdpa') {
+      return {
+        cardBg: '#f8fafb',
+        cardBorder: '#b9c8d2',
+        cardShadow: '0 9px 26px rgba(0,0,0,.25)',
+        textColor: '#20384c',
+        bannerBg: '#253e54',
+        bannerHeight: '52%',
+        bannerZ: '2',
+        dividerColor: '#b93643',
+        dividerWidth: '2px',
+        dividerOpacity: '1',
+        orgColor: '#20384c',
+        subColor: '#71828e',
+        dotColor: '#b93643',
+        photoBg: '#c9d2d8',
+        photoBorder: '#b9c8d2',
+        cornerColor: '#8a949c',
+        sideLabelColor: '#e3d6c4',
+        sideNoColor: '#fff8eb',
+        sideLineColor: '#e0d0b5',
+        verifiedColor: '#fff8eb',
+        identityColor: '#e3d6c4',
+        reticleColor: '#e0d0b5',
+        nameColor: '#20384c',
+        deptBg: '#253e54',
+        deptColor: '#fff4e3',
+        tableTopBorder: '#b9c8d2',
+        tableRowBorder: '#b9c8d2',
+        labelBg: '#e5ebef',
+        labelColor: '#20384c',
+        valColor: '#20384c',
+        revealHintColor: '#71828e',
+        footerTitleColor: '#20384c',
+        footerSubColor: '#71828e',
+        barcodeColor: '#20384c',
+        bottomBarBg: '#b93643'
+      };
+    }
+
+    return {
+      cardBg: 'linear-gradient(145deg,#ffffff 0%,#f7fafd 70%,#edf3f8 100%)',
+      cardBorder: '#a9bfce',
+      cardShadow: '0 9px 26px rgba(0,0,0,.25)',
+      textColor: '#17384e',
+      bannerBg: 'linear-gradient(180deg,#387ba6 0%,#235477 55%,#173b59 80%,#0c2235 100%)',
+      bannerHeight: '52%',
+      bannerZ: '2',
+      dividerColor: '#00e5ff',
+      dividerWidth: '1px',
+      dividerOpacity: '1',
+      orgColor: '#173e58',
+      subColor: '#7893a7',
+      dotColor: '#b93643',
+      photoBg: '#1b292b',
+      photoBorder: '#a7bdcc',
+      cornerColor: '#b9dff5',
+      sideLabelColor: '#d7ebf8',
+      sideNoColor: '#ffffff',
+      sideLineColor: 'rgba(204,232,249,.7)',
+      verifiedColor: '#ffffff',
+      identityColor: '#d7ebf8',
+      reticleColor: '#d7ebf8',
+      nameColor: '#102c42',
+      deptBg: 'linear-gradient(90deg,#235b7e,#397fa9)',
+      deptColor: '#ffffff',
+      tableTopBorder: '#b7cad8',
+      tableRowBorder: '#d3e0e9',
+      labelBg: 'rgba(220,234,244,.94)',
+      labelColor: '#315d7b',
+      valColor: '#17384e',
+      revealHintColor: '#a9bac7',
+      footerTitleColor: '#397ca4',
+      footerSubColor: '#839aab',
+      barcodeColor: '#17384e',
+      bottomBarBg: 'linear-gradient(90deg,#173e58,#65b7e5 55%,#173e58)'
+    };
+  }
+
+  function buildMakerCardHtml(st, options = {}) {
+    const forLive = Boolean(options.forLive);
+    const pal = resolvePalette(st);
+    const corsAttr = (url) => (forLive && /^https?:\/\//i.test(url) ? ' crossorigin="anonymous"' : '');
+    const rootClass = forLive ? ' class="capture-card"' : '';
+
+    const hazardHtml = st.hazard
+      ? `<div style="position:relative;z-index:2;width:100%;height:32px;overflow:hidden;"><img src="${HAZARD_GIF_URL}"${corsAttr(HAZARD_GIF_URL)} alt="" style="display:block;width:100%;height:100%;object-fit:cover;"></div>`
+      : '';
+
+    const isJdpaTitle = st.reddot;
+    const orgTitleBlock = isJdpaTitle
+      ? `<div style="display:flex;align-items:center;gap:7px;"><span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:${pal.dotColor};flex-shrink:0;"></span><span style="font-family:'Yu Gothic','Noto Sans JP','Pretendard',sans-serif;font-size:17px;font-weight:900;letter-spacing:.5px;color:${pal.orgColor};line-height:1;">${escapeHtml(st.orgTitle)}</span></div>`
+      : `<div style="font-size:${st.theme === 'poacher' ? '10px' : '11px'};font-weight:900;letter-spacing:${st.theme === 'poacher' ? '2.5px' : '1.5px'};color:${pal.orgColor};">${escapeHtml(st.orgTitle)}</div>`;
+
+    const photoImgStyle = getPhotoImgStyle(st);
+    const photoSrcSafe = escapeHtml(st.photoSrc || PLACEHOLDER_PHOTO_DATA_URL);
+    const livePhotoAttr = forLive ? ' data-live-photo="1"' : '';
+
+    let sideOverlayHtml = '';
+    if (st.sideStyle === 'reticle') {
+      const labelLines = escapeHtml(st.noLabel).replace(/\n/g, '<br>');
+      sideOverlayHtml =
+        `<div style="position:absolute;top:${st.hazard ? '76px' : '44px'};right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">` +
+        `<div style="width:47px;height:47px;border:1px solid ${pal.reticleColor};border-radius:50%;position:relative;box-sizing:border-box;flex-shrink:0;">` +
+        `<div style="position:absolute;top:50%;left:50%;width:25px;height:25px;border:1px solid ${pal.reticleColor};border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box;"></div>` +
+        `<div style="position:absolute;top:50%;left:50%;width:7px;height:7px;background:${pal.reticleColor};border-radius:50%;transform:translate(-50%,-50%);"></div>` +
+        `<div style="position:absolute;top:50%;left:50%;width:59px;height:1px;background:${pal.reticleColor};transform:translate(-50%,-50%);"></div>` +
+        `<div style="position:absolute;top:50%;left:50%;width:1px;height:59px;background:${pal.reticleColor};transform:translate(-50%,-50%);"></div>` +
+        `</div>` +
+        `<div style="width:100%;font-size:8px;font-weight:900;letter-spacing:1px;color:${pal.sideLabelColor};text-align:center;line-height:1.6;">${labelLines}</div>` +
+        `<div style="height:1px;width:65%;background:${pal.sideLineColor};"></div>` +
+        `<div style="width:100%;font-size:8px;letter-spacing:1px;color:${pal.sideNoColor};text-align:center;white-space:nowrap;">${escapeHtml(st.noValue)}</div>` +
+        `</div>`;
+    } else {
+      let iconInner = '';
+      if (st.sideStyle === 'shield') {
+        iconInner =
+          `<div style="display:flex;align-items:center;justify-content:center;width:100%;">` +
+          `<img src="${SHIELD_IMG_URL}"${corsAttr(SHIELD_IMG_URL)} alt="VERIFIED" style="display:block;width:32px;height:38px;object-fit:contain;">` +
+          `</div>`;
+      } else if (st.sideStyle === 'kanji-shield') {
+        iconInner =
+          `<div style="display:flex;align-items:center;justify-content:center;width:100%;">` +
+          `<div style="position:relative;width:44px;height:54px;background:#d9bd89;clip-path:polygon(0 10%,50% 0,100% 10%,100% 64%,50% 100%,0 64%);">` +
+          `<div style="position:absolute;inset:2px;background:#253e54;clip-path:polygon(0 10%,50% 0,100% 10%,100% 64%,50% 100%,0 64%);display:flex;align-items:center;justify-content:center;padding-bottom:10px;padding-right:1px;box-sizing:border-box;font-family:'Yu Mincho','Noto Serif JP','Noto Serif KR',serif;font-size:24px;color:#e6d2ac;">${escapeHtml(st.shieldChar || '龍')}</div>` +
+          `</div>` +
+          `</div>`;
+      }
+
+      const chipHtml = st.chip
+        ? `<div style="position:absolute;top:215px;left:50%;transform:translateX(-50%);width:42px;height:28px;border-radius:4px;background:#c9bca0;border:1px solid #e0d6c0;box-sizing:border-box;overflow:hidden;"><span style="position:absolute;top:0;bottom:0;left:33.33%;width:1px;background:#92866e;"></span><span style="position:absolute;top:0;bottom:0;left:66.66%;width:1px;background:#92866e;"></span><span style="position:absolute;top:50%;left:0;right:0;height:1px;background:#92866e;"></span></div>`
+        : '';
+
+      sideOverlayHtml =
+        `<div style="position:absolute;top:${st.hazard ? '72px' : '40px'};right:0;width:23%;height:215px;z-index:3;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:0 5px;pointer-events:none;">` +
+        `<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;">` +
+        `<div style="font-size:7px;font-weight:800;letter-spacing:.5px;color:${pal.sideLabelColor};white-space:nowrap;">${escapeHtml(st.noLabel)}</div>` +
+        `<div style="font-size:25px;font-weight:900;letter-spacing:-.7px;color:${pal.sideNoColor};line-height:1.1;white-space:nowrap;">${escapeHtml(st.noValue)}</div>` +
+        `</div>` +
+        `<div style="width:70%;height:1px;background:${pal.sideLineColor};flex-shrink:0;"></div>` +
+        iconInner +
+        `<div style="width:100%;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:5px;">` +
+        `<div style="font-size:9px;font-weight:900;letter-spacing:.2px;color:${pal.verifiedColor};">${escapeHtml(st.verTop)}</div>` +
+        `<div style="font-size:7px;font-weight:700;letter-spacing:.3px;color:${pal.identityColor};">${escapeHtml(st.verBot)}</div>` +
+        `</div>` +
+        chipHtml +
+        `</div>`;
+    }
+
+    const isDarkCard = st.customColorEnabled ? st.customSurface === 'dark' : st.theme === 'poacher';
+    let watermarkHtml = '';
+    if (st.watermark) {
+      if (forLive && (isDarkCard ? transparentWatermarkLightUrl : transparentWatermarkDarkUrl)) {
+        const wmSrc = isDarkCard ? transparentWatermarkLightUrl : transparentWatermarkDarkUrl;
+        const wmOpacity = isDarkCard ? '.09' : '.12';
+        watermarkHtml = `<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;"><img src="${wmSrc}" alt="" style="display:block;width:100%;height:100%;object-fit:contain;opacity:${wmOpacity};"></div>`;
+      } else {
+        const wmStyle = isDarkCard
+          ? 'display:block;width:100%;height:100%;object-fit:contain;filter:invert(1) contrast(1.08);mix-blend-mode:screen;opacity:.09;'
+          : 'display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:.12;';
+        watermarkHtml = `<div style="position:absolute;top:-80px;right:-135px;width:490px;aspect-ratio:1/1;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;"><img src="${WATERMARK_IMG_URL}"${corsAttr(WATERMARK_IMG_URL)} alt="" style="${wmStyle}"></div>`;
+      }
+    }
+
+    let nameFontStack = "Georgia,'Times New Roman',serif";
+    if (st.nameFont === 'serif-cjk') {
+      nameFontStack = "'Noto Serif KR','Noto Serif JP','Yu Mincho',Georgia,serif";
+    } else if (st.nameFont === 'sans') {
+      nameFontStack = "'Pretendard','Noto Sans KR','Noto Sans JP',sans-serif";
+    }
+
+    const rowsHtml = st.rows
+      .map((row, idx) => {
+        const topBorder = idx === 0 ? `border-top:1px solid ${pal.tableTopBorder};` : '';
+        const rightCell = row.hidden
+          ? `<div style="position:relative;padding:10px 8px;min-width:0;"><span style="font-size:12px;font-weight:800;color:transparent;user-select:text;white-space:nowrap;">${escapeHtml(row.value)}</span><span style="position:absolute;top:3px;left:8px;font-size:7px;font-weight:600;letter-spacing:.3px;color:${pal.revealHintColor};pointer-events:none;">DRAG TO REVEAL</span></div>`
+          : `<div style="padding:10px 8px;font-size:${idx === 0 ? '11px' : '12px'};font-weight:700;color:${pal.valColor};overflow-wrap:anywhere;">${escapeHtml(row.value)}</div>`;
+        return (
+          `<div style="display:grid;grid-template-columns:34% minmax(0,1fr);${topBorder}border-bottom:1px solid ${pal.tableRowBorder};">` +
+          `<div style="background:${pal.labelBg};padding:10px 8px;font-size:10px;font-weight:800;color:${pal.labelColor};">${escapeHtml(row.label)}</div>` +
+          rightCell +
+          `</div>`
+        );
+      })
+      .join('');
+
+    const barcodeHtml = st.barcode
+      ? `<div style="display:flex;align-items:stretch;gap:2px;height:26px;overflow:hidden;">` +
+        BARCODE_WIDTHS.map((w) => `<span style="width:${w}px;background:${pal.barcodeColor};"></span>`).join('') +
+        `</div>`
+      : '';
+
+    return (
+      `<div${rootClass} style="width:100%;max-width:360px;margin:0 auto;background:${pal.cardBg};border:1px solid ${pal.cardBorder};border-radius:12px;overflow:hidden;box-sizing:border-box;box-shadow:${pal.cardShadow};color:${pal.textColor};position:relative;isolation:isolate;">` +
+      `<div style="position:absolute;top:0;right:0;width:23%;height:${pal.bannerHeight};background:${pal.bannerBg};z-index:${pal.bannerZ};pointer-events:none;"></div>` +
+      `<div style="position:absolute;top:0;right:23%;width:${pal.dividerWidth};height:${pal.bannerHeight};background:${pal.dividerColor};opacity:${pal.dividerOpacity};z-index:4;pointer-events:none;"></div>` +
+      hazardHtml +
+      `<div style="position:relative;z-index:1;padding:14px 15px 10px;">` +
+      orgTitleBlock +
+      `<div style="font-size:8px;letter-spacing:${st.reddot ? '1.5px' : '2px'};color:${pal.subColor};margin-top:4px;">${escapeHtml(st.orgSub)}</div>` +
+      `</div>` +
+      `<div style="position:relative;z-index:1;display:flex;gap:10px;padding:5px 15px 0;align-items:stretch;">` +
+      `<div${livePhotoAttr} style="width:${st.photoWidth}%;height:${st.photoHeight}px;position:relative;background:${pal.photoBg};border:1px solid ${pal.photoBorder};overflow:hidden;box-sizing:border-box;">` +
+      `<img src="${photoSrcSafe}"${corsAttr(st.photoSrc)} alt="${escapeHtml(st.charName)}" style="${photoImgStyle}">` +
+      `<div style="position:absolute;top:0;left:0;width:18px;height:18px;border-top:2px solid ${pal.cornerColor};border-left:2px solid ${pal.cornerColor};"></div>` +
+      `<div style="position:absolute;top:0;right:0;width:18px;height:18px;border-top:2px solid ${pal.cornerColor};border-right:2px solid ${pal.cornerColor};"></div>` +
+      `<div style="position:absolute;bottom:0;left:0;width:18px;height:18px;border-bottom:2px solid ${pal.cornerColor};border-left:2px solid ${pal.cornerColor};"></div>` +
+      `<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;border-bottom:2px solid ${pal.cornerColor};border-right:2px solid ${pal.cornerColor};"></div>` +
+      `</div>` +
+      `<div style="flex:1;min-width:0;"></div>` +
+      `</div>` +
+      sideOverlayHtml +
+      `<div style="position:relative;">` +
+      watermarkHtml +
+      `<div style="position:relative;z-index:1;padding:13px 15px 12px;">` +
+      `<div style="font-family:${nameFontStack};font-size:${st.nameSize}px;letter-spacing:1px;font-weight:700;color:${pal.nameColor};line-height:1.1;">${escapeHtml(st.charName)}</div>` +
+      `<div style="margin-top:9px;display:inline-block;background:${pal.deptBg};padding:5px 12px 5px 8px;font-size:10px;font-weight:900;letter-spacing:${st.theme === 'poacher' ? '1.2px' : '.5px'};color:${pal.deptColor};">${escapeHtml(st.deptBadge)}</div>` +
+      `</div>` +
+      `<div style="position:relative;z-index:1;padding:0 15px;">` +
+      rowsHtml +
+      `</div>` +
+      `<div style="padding:15px 15px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1;">` +
+      `<div>` +
+      `<div style="font-size:8px;letter-spacing:1.3px;color:${pal.footerTitleColor};font-weight:900;">${escapeHtml(st.footTop)}</div>` +
+      `<div style="font-size:7px;letter-spacing:1px;color:${pal.footerSubColor};margin-top:5px;">${escapeHtml(st.footBot)}</div>` +
+      `</div>` +
+      barcodeHtml +
+      `</div>` +
+      `</div>` +
+      `<div style="height:5px;background:${pal.bottomBarBg};"></div>` +
+      `</div>`
+    );
+  }
+
+  /* Maker DOM refs */
+  const makerMountEl = document.getElementById('maker-card-mount');
+  const makerStageEl = document.getElementById('maker-preview-stage');
+  const stageToggleBtn = document.getElementById('mk-stage-toggle');
+  const themeChoices = Array.from(document.querySelectorAll('#maker-theme-cards .theme-choice'));
+  const resetPresetBtn = document.getElementById('maker-reset-btn');
+
+  const customColorOnEl = document.getElementById('mk-custom-color-on');
+  const customColorBoxEl = document.getElementById('mk-custom-color-box');
+  const customSurfaceEl = document.getElementById('mk-custom-surface');
+  const customPrimaryEl = document.getElementById('mk-custom-primary');
+  const customAccentEl = document.getElementById('mk-custom-accent');
+
+  const dropzoneEl = document.getElementById('mk-dropzone');
+  const photoFileEl = document.getElementById('mk-photo-file');
+  const photoUrlEl = document.getElementById('mk-photo-url');
+  const photoResetBtn = document.getElementById('mk-photo-reset');
+  const photoWidthEl = document.getElementById('mk-photo-width');
+  const photoWidthValEl = document.getElementById('mk-photo-width-val');
+  const photoHeightEl = document.getElementById('mk-photo-height');
+  const photoHeightValEl = document.getElementById('mk-photo-height-val');
+  const photoZoomEl = document.getElementById('mk-photo-zoom');
+  const photoZoomValEl = document.getElementById('mk-photo-zoom-val');
+  const photoXEl = document.getElementById('mk-photo-x');
+  const photoXValEl = document.getElementById('mk-photo-x-val');
+  const photoYEl = document.getElementById('mk-photo-y');
+  const photoYValEl = document.getElementById('mk-photo-y-val');
+
+  const orgTitleEl = document.getElementById('mk-org-title');
+  const orgSubEl = document.getElementById('mk-org-sub');
+  const sideStyleEl = document.getElementById('mk-side-style');
+  const kanjiFieldEl = document.getElementById('mk-kanji-field');
+  const shieldCharEl = document.getElementById('mk-shield-char');
+  const noLabelEl = document.getElementById('mk-no-label');
+  const noValueEl = document.getElementById('mk-no-value');
+  const verTopEl = document.getElementById('mk-ver-top');
+  const verBotEl = document.getElementById('mk-ver-bot');
+
+  const optWatermarkEl = document.getElementById('mk-opt-watermark');
+  const optBarcodeEl = document.getElementById('mk-opt-barcode');
+  const optHazardEl = document.getElementById('mk-opt-hazard');
+  const optChipEl = document.getElementById('mk-opt-chip');
+  const optReddotEl = document.getElementById('mk-opt-reddot');
+
+  const charNameEl = document.getElementById('mk-char-name');
+  const nameFontEl = document.getElementById('mk-name-font');
+  const nameFontBadgeEl = document.getElementById('mk-name-font-badge');
+  const nameFontDescEl = document.getElementById('mk-name-font-desc');
+  const deptBadgeEl = document.getElementById('mk-dept-badge');
+  const widthPresetBtns = Array.from(document.querySelectorAll('#mk-width-presets .width-chip-btn'));
+  const compatHeadlineEl = document.getElementById('mk-compat-headline');
+  const dragonChipsEl = document.getElementById('mk-dragon-chips');
+  const nameSizeEl = document.getElementById('mk-name-size');
+  const nameSizeValEl = document.getElementById('mk-name-size-val');
+  const rowsListEl = document.getElementById('mk-rows-list');
+  const addRowBottomBtn = document.getElementById('mk-add-row-bottom-btn');
+  const footTopEl = document.getElementById('mk-foot-top');
+  const footBotEl = document.getElementById('mk-foot-bot');
+
+  const filenameEl = document.getElementById('mk-filename');
+  const downloadPngBtn = document.getElementById('mk-download-png-btn');
+  const downloadLabelEl = document.getElementById('mk-download-label');
+  const copyHtmlBtn = document.getElementById('mk-copy-html-btn');
+  const addGalleryBtn = document.getElementById('mk-add-gallery-btn');
+  const exportStatusEl = document.getElementById('mk-export-status');
+
+  function makeSafeFilename(prefix, rawName) {
+    const cleaned = String(rawName || 'CARD')
+      .trim()
+      .replace(/[\\/:*?"<>|]+/g, '')
+      .replace(/\s+/g, '_');
+    return `${prefix || 'SABLE'}_${cleaned || 'CARD'}_card.png`;
+  }
+
+  function updateAutoFilename() {
+    if (!makerState.filenameDirty) {
+      filenameEl.value = makeSafeFilename(makerState.filePrefix, makerState.charName);
+    }
+  }
+
+  function renderMakerPreview() {
+    makerMountEl.innerHTML = buildMakerCardHtml(makerState, { forLive: true });
+    updateAutoFilename();
+  }
+
+  function updateWidthCompatUI() {
+    const w = Number(makerState.photoWidth);
+    photoWidthEl.value = w;
+    photoWidthValEl.textContent = w + '%';
+
+    widthPresetBtns.forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.width) === w);
+    });
+
+    const matchedDragons = COMPAT_DRAGONS_BY_WIDTH[w];
+    if (matchedDragons && matchedDragons.length > 0) {
+      compatHeadlineEl.innerHTML =
+        `<span class="compat-headline-tag">${w}% 호환 용</span>` +
+        `<span>${matchedDragons.map(escapeHtml).join(' · ')}</span>`;
+    } else {
+      compatHeadlineEl.innerHTML =
+        `<span class="compat-headline-tag is-custom">${w}% 커스텀</span>` +
+        `<span>일치하는 기존 용 없음 (아래 용 이름을 누르면 해당 가로너비로 맞춰집니다)</span>`;
+    }
+
+    dragonChipsEl.innerHTML = '';
+    DRAGON_WIDTH_LIST.forEach((d) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'dragon-chip' + (d.width === w ? ' is-match' : '');
+      chip.textContent = `${d.name} (${d.width}%)`;
+      chip.title = `${d.name} (${d.code})의 가로너비 ${d.width}% 적용`;
+      chip.addEventListener('click', () => {
+        makerState.photoWidth = d.width;
+        updateWidthCompatUI();
+        renderMakerPreview();
+      });
+      dragonChipsEl.appendChild(chip);
+    });
+  }
+
+  function updateNameFontAffiliationUI() {
+    const info = NAME_FONT_AFFIL_INFO[makerState.nameFont] || NAME_FONT_AFFIL_INFO.georgia;
+    nameFontBadgeEl.className = info.badgeClass;
+    nameFontBadgeEl.textContent = info.badge;
+    nameFontDescEl.textContent = info.desc;
+  }
+
+  function syncFormFromState() {
+    themeChoices.forEach((btn) => {
+      btn.classList.toggle('is-selected', btn.dataset.theme === makerState.theme);
+    });
+    customColorOnEl.checked = makerState.customColorEnabled;
+    customColorBoxEl.style.display = makerState.customColorEnabled ? 'grid' : 'none';
+    customSurfaceEl.value = makerState.customSurface;
+    customPrimaryEl.value = makerState.customPrimary;
+    customAccentEl.value = makerState.customAccent;
+
+    updateWidthCompatUI();
+    photoHeightEl.value = makerState.photoHeight;
+    photoHeightValEl.textContent = makerState.photoHeight + 'px';
+    photoZoomEl.value = makerState.photoZoom;
+    photoZoomValEl.textContent = makerState.photoZoom + '%';
+    photoXEl.value = makerState.photoPanX;
+    photoXValEl.textContent = (makerState.photoPanX > 0 ? '+' : '') + makerState.photoPanX + 'px';
+    photoYEl.value = makerState.photoPanY;
+    photoYValEl.textContent = (makerState.photoPanY > 0 ? '+' : '') + makerState.photoPanY + 'px';
+
+    orgTitleEl.value = makerState.orgTitle;
+    orgSubEl.value = makerState.orgSub;
+    sideStyleEl.value = makerState.sideStyle;
+    kanjiFieldEl.style.display = makerState.sideStyle === 'kanji-shield' ? 'flex' : 'none';
+    shieldCharEl.value = makerState.shieldChar;
+    noLabelEl.value = makerState.noLabel.replace(/\n/g, ' ');
+    noValueEl.value = makerState.noValue;
+    verTopEl.value = makerState.verTop;
+    verBotEl.value = makerState.verBot;
+
+    optWatermarkEl.checked = makerState.watermark;
+    optBarcodeEl.checked = makerState.barcode;
+    optHazardEl.checked = makerState.hazard;
+    optChipEl.checked = makerState.chip;
+    optReddotEl.checked = makerState.reddot;
+
+    charNameEl.value = makerState.charName;
+    nameFontEl.value = makerState.nameFont;
+    updateNameFontAffiliationUI();
+    deptBadgeEl.value = makerState.deptBadge;
+    nameSizeEl.value = makerState.nameSize;
+    nameSizeValEl.textContent = makerState.nameSize + 'px';
+
+    footTopEl.value = makerState.footTop;
+    footBotEl.value = makerState.footBot;
+
+    renderRowsEditor();
+    renderMakerPreview();
+  }
+
+  let draggedRowIndex = null;
+
+  function moveDetailRow(fromIndex, toIndex) {
+    if (
+      fromIndex === toIndex ||
+      fromIndex < 0 ||
+      toIndex < 0 ||
+      fromIndex >= makerState.rows.length ||
+      toIndex >= makerState.rows.length
+    ) {
+      return;
+    }
+    const [moved] = makerState.rows.splice(fromIndex, 1);
+    makerState.rows.splice(toIndex, 0, moved);
+    renderRowsEditor();
+    renderMakerPreview();
+  }
+
+  function renderRowsEditor() {
+    rowsListEl.innerHTML = '';
+    if (makerState.rows.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'rows-empty-hint';
+      empty.textContent = '상세 항목이 없습니다. 아래 버튼으로 새 항목을 추가해 주세요.';
+      rowsListEl.appendChild(empty);
+      return;
+    }
+
+    makerState.rows.forEach((row, index) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'row-edit-item';
+
+      const handle = document.createElement('span');
+      handle.className = 'row-drag-handle';
+      handle.title = '드래그하여 줄 순서 이동';
+      handle.textContent = '⋮⋮';
+      handle.addEventListener('mousedown', () => {
+        wrap.draggable = true;
+      });
+      handle.addEventListener('mouseup', () => {
+        wrap.draggable = false;
+      });
+
+      wrap.addEventListener('dragstart', (e) => {
+        draggedRowIndex = index;
+        wrap.classList.add('is-dragging-row');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', String(index));
+        }
+      });
+
+      wrap.addEventListener('dragend', () => {
+        draggedRowIndex = null;
+        wrap.draggable = false;
+        wrap.classList.remove('is-dragging-row');
+        rowsListEl.querySelectorAll('.is-drop-target').forEach((el) => el.classList.remove('is-drop-target'));
+      });
+
+      wrap.addEventListener('dragover', (e) => {
+        if (draggedRowIndex === null || draggedRowIndex === index) return;
+        e.preventDefault();
+        wrap.classList.add('is-drop-target');
+      });
+
+      wrap.addEventListener('dragleave', () => {
+        wrap.classList.remove('is-drop-target');
+      });
+
+      wrap.addEventListener('drop', (e) => {
+        e.preventDefault();
+        wrap.classList.remove('is-drop-target');
+        if (draggedRowIndex !== null && draggedRowIndex !== index) {
+          moveDetailRow(draggedRowIndex, index);
+        }
+        draggedRowIndex = null;
+      });
+
+      const labelInput = document.createElement('input');
+      labelInput.type = 'text';
+      labelInput.className = 'text-input';
+      labelInput.placeholder = '항목명';
+      labelInput.value = row.label;
+      labelInput.addEventListener('input', () => {
+        makerState.rows[index].label = labelInput.value;
+        renderMakerPreview();
+      });
+
+      const valInput = document.createElement('input');
+      valInput.type = 'text';
+      valInput.className = 'text-input row-val-input';
+      valInput.placeholder = '내용';
+      valInput.value = row.value;
+      valInput.addEventListener('input', () => {
+        makerState.rows[index].value = valInput.value;
+        renderMakerPreview();
+      });
+
+      const hideLabel = document.createElement('label');
+      hideLabel.className = 'check-label';
+      hideLabel.title = '체크 시 DRAG TO REVEAL 숨김 처리';
+      const hideCheck = document.createElement('input');
+      hideCheck.type = 'checkbox';
+      hideCheck.checked = Boolean(row.hidden);
+      hideCheck.addEventListener('change', () => {
+        makerState.rows[index].hidden = hideCheck.checked;
+        renderMakerPreview();
+      });
+      const hideSpan = document.createElement('span');
+      hideSpan.textContent = '숨김';
+      hideLabel.appendChild(hideCheck);
+      hideLabel.appendChild(hideSpan);
+
+      const actions = document.createElement('div');
+      actions.className = 'row-actions';
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'icon-btn';
+      upBtn.title = '위로 이동';
+      upBtn.textContent = '↑';
+      upBtn.disabled = index === 0;
+      upBtn.addEventListener('click', () => moveDetailRow(index, index - 1));
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'icon-btn';
+      downBtn.title = '아래로 이동';
+      downBtn.textContent = '↓';
+      downBtn.disabled = index === makerState.rows.length - 1;
+      downBtn.addEventListener('click', () => moveDetailRow(index, index + 1));
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'icon-btn icon-btn--danger';
+      delBtn.title = '이 줄 삭제';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', () => {
+        makerState.rows.splice(index, 1);
+        renderRowsEditor();
+        renderMakerPreview();
+      });
+
+      actions.appendChild(upBtn);
+      actions.appendChild(downBtn);
+      actions.appendChild(delBtn);
+
+      wrap.appendChild(handle);
+      wrap.appendChild(labelInput);
+      wrap.appendChild(valInput);
+      wrap.appendChild(hideLabel);
+      wrap.appendChild(actions);
+      rowsListEl.appendChild(wrap);
+    });
+  }
+
+  function applyThemeTemplate(themeKey) {
+    const preset = structuredClonePreset(themeKey);
+    makerState.theme = themeKey;
+    Object.assign(makerState, preset);
+    makerState.filenameDirty = false;
+    if (themeKey === 'poacher') {
+      makerState.customSurface = 'dark';
+      makerState.customPrimary = '#72282b';
+      makerState.customAccent = '#8e3b3e';
+      makerStageEl.classList.add('is-dark-stage');
+      stageToggleBtn.textContent = '배경: 어둡게';
+    } else if (themeKey === 'jdpa') {
+      makerState.customSurface = 'light';
+      makerState.customPrimary = '#253e54';
+      makerState.customAccent = '#b93643';
+    } else {
+      makerState.customSurface = 'light';
+      makerState.customPrimary = '#235477';
+      makerState.customAccent = '#00e5ff';
+    }
+    syncFormFromState();
+  }
+
+  themeChoices.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyThemeTemplate(btn.dataset.theme);
+    });
+  });
+
+  resetPresetBtn.addEventListener('click', () => {
+    applyThemeTemplate(makerState.theme);
+    setElStatus(exportStatusEl, '양식 기본값으로 초기화되었습니다.');
+  });
+
+  customColorOnEl.addEventListener('change', () => {
+    makerState.customColorEnabled = customColorOnEl.checked;
+    customColorBoxEl.style.display = makerState.customColorEnabled ? 'grid' : 'none';
+    renderMakerPreview();
+  });
+
+  customSurfaceEl.addEventListener('change', () => {
+    makerState.customSurface = customSurfaceEl.value;
+    renderMakerPreview();
+  });
+
+  customPrimaryEl.addEventListener('input', () => {
+    makerState.customPrimary = customPrimaryEl.value;
+    renderMakerPreview();
+  });
+
+  customAccentEl.addEventListener('input', () => {
+    makerState.customAccent = customAccentEl.value;
+    renderMakerPreview();
+  });
+
+  document.querySelectorAll('#mk-primary-swatches .swatch-dot').forEach((dot) => {
+    dot.addEventListener('click', () => {
+      makerState.customPrimary = dot.dataset.color;
+      customPrimaryEl.value = dot.dataset.color;
+      renderMakerPreview();
+    });
+  });
+
+  document.querySelectorAll('#mk-accent-swatches .swatch-dot').forEach((dot) => {
+    dot.addEventListener('click', () => {
+      makerState.customAccent = dot.dataset.color;
+      customAccentEl.value = dot.dataset.color;
+      renderMakerPreview();
+    });
+  });
+
+  /* Photo upload, drag-drop, and direct live preview drag/wheel */
+  function syncPhotoOffsetControlsOnly() {
+    photoZoomEl.value = makerState.photoZoom;
+    photoZoomValEl.textContent = makerState.photoZoom + '%';
+    photoXEl.value = makerState.photoPanX;
+    photoXValEl.textContent = (makerState.photoPanX > 0 ? '+' : '') + makerState.photoPanX + 'px';
+    photoYEl.value = makerState.photoPanY;
+    photoYValEl.textContent = (makerState.photoPanY > 0 ? '+' : '') + makerState.photoPanY + 'px';
+
+    const livePhotoImg = makerMountEl.querySelector('[data-live-photo] img');
+    if (livePhotoImg) {
+      livePhotoImg.setAttribute('style', getPhotoImgStyle(makerState));
+    }
+  }
+
+  async function applyNewPhotoSource(src, labelForStatus) {
+    const targetSrc = src || PLACEHOLDER_PHOTO_DATA_URL;
+    const dims = await probeImageNaturalSize(targetSrc);
+    makerState.photoSrc = targetSrc;
+    makerState.photoNaturalW = dims.w;
+    makerState.photoNaturalH = dims.h;
+    makerState.photoZoom = 100;
+    makerState.photoPanX = 0;
+    makerState.photoPanY =
+      targetSrc === PLACEHOLDER_PHOTO_DATA_URL
+        ? 0
+        : computeDefaultPanYForImage(dims.w, dims.h, makerState.photoWidth, makerState.photoHeight);
+    syncPhotoOffsetControlsOnly();
+    renderMakerPreview();
+    if (labelForStatus) {
+      setElStatus(exportStatusEl, labelForStatus);
+    }
+  }
+
+  async function loadLocalPhotoFile(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      setElStatus(exportStatusEl, '이미지 파일만 업로드할 수 있습니다.', true);
+      return;
+    }
+    try {
+      const dataUrl = await blobToDataURL(file);
+      photoUrlEl.value = '';
+      await applyNewPhotoSource(dataUrl, `이미지 적용됨 (${file.name}) — 우측 프리뷰 사진을 드래그해 위치를 조절하세요`);
+    } catch (_) {
+      setElStatus(exportStatusEl, '이미지 파일을 읽지 못했습니다.', true);
+    }
+  }
+
+  dropzoneEl.addEventListener('click', () => photoFileEl.click());
+  dropzoneEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      photoFileEl.click();
+    }
+  });
+
+  photoFileEl.addEventListener('change', () => {
+    if (photoFileEl.files && photoFileEl.files[0]) {
+      loadLocalPhotoFile(photoFileEl.files[0]);
+    }
+  });
+
+  dropzoneEl.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzoneEl.classList.add('is-dragover');
+  });
+
+  dropzoneEl.addEventListener('dragleave', () => {
+    dropzoneEl.classList.remove('is-dragover');
+  });
+
+  dropzoneEl.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzoneEl.classList.remove('is-dragover');
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      loadLocalPhotoFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  let urlProbeToken = 0;
+  photoUrlEl.addEventListener('input', async () => {
+    const val = photoUrlEl.value.trim();
+    const myToken = ++urlProbeToken;
+    const targetSrc = val || PLACEHOLDER_PHOTO_DATA_URL;
+    const dims = await probeImageNaturalSize(targetSrc);
+    if (myToken !== urlProbeToken) return;
+    makerState.photoSrc = targetSrc;
+    makerState.photoNaturalW = dims.w;
+    makerState.photoNaturalH = dims.h;
+    makerState.photoPanX = 0;
+    makerState.photoPanY =
+      targetSrc === PLACEHOLDER_PHOTO_DATA_URL
+        ? 0
+        : computeDefaultPanYForImage(dims.w, dims.h, makerState.photoWidth, makerState.photoHeight);
+    syncPhotoOffsetControlsOnly();
+    renderMakerPreview();
+  });
+
+  photoResetBtn.addEventListener('click', () => {
+    const def = THEME_DEFAULTS[makerState.theme] || THEME_DEFAULTS.sable;
+    makerState.photoWidth = def.photoWidth;
+    makerState.photoHeight = def.photoHeight;
+    makerState.photoZoom = 100;
+    makerState.photoPanX = 0;
+    makerState.photoPanY =
+      makerState.photoSrc === PLACEHOLDER_PHOTO_DATA_URL
+        ? 0
+        : computeDefaultPanYForImage(
+            makerState.photoNaturalW,
+            makerState.photoNaturalH,
+            makerState.photoWidth,
+            makerState.photoHeight
+          );
+    syncFormFromState();
+  });
+
+  /* Direct pointer drag & wheel zoom on Live Preview photo */
+  let activePhotoDrag = null;
+
+  makerMountEl.addEventListener('pointerdown', (e) => {
+    const photoBox = e.target.closest('[data-live-photo]');
+    if (!photoBox || (e.button !== undefined && e.button !== 0)) return;
+    e.preventDefault();
+    try {
+      photoBox.setPointerCapture(e.pointerId);
+    } catch (_) {}
+    photoBox.classList.add('is-dragging');
+    const rect = photoBox.getBoundingClientRect();
+    const nominalW = 328 * (Number(makerState.photoWidth) / 100);
+    const coordScale = rect.width > 0 ? nominalW / rect.width : 1;
+    activePhotoDrag = {
+      pointerId: e.pointerId,
+      photoBox,
+      startX: e.clientX,
+      startY: e.clientY,
+      origPanX: makerState.photoPanX,
+      origPanY: makerState.photoPanY,
+      coordScale
+    };
+  });
+
+  makerMountEl.addEventListener('pointermove', (e) => {
+    if (!activePhotoDrag || e.pointerId !== activePhotoDrag.pointerId) return;
+    e.preventDefault();
+    const dx = (e.clientX - activePhotoDrag.startX) * activePhotoDrag.coordScale;
+    const dy = (e.clientY - activePhotoDrag.startY) * activePhotoDrag.coordScale;
+    makerState.photoPanX = Math.max(-240, Math.min(240, Math.round(activePhotoDrag.origPanX + dx)));
+    makerState.photoPanY = Math.max(-240, Math.min(240, Math.round(activePhotoDrag.origPanY + dy)));
+    syncPhotoOffsetControlsOnly();
+  });
+
+  function endLivePhotoDrag(e) {
+    if (!activePhotoDrag) return;
+    if (e && e.pointerId !== undefined && e.pointerId !== activePhotoDrag.pointerId) return;
+    activePhotoDrag.photoBox.classList.remove('is-dragging');
+    try {
+      activePhotoDrag.photoBox.releasePointerCapture(activePhotoDrag.pointerId);
+    } catch (_) {}
+    activePhotoDrag = null;
+  }
+
+  makerMountEl.addEventListener('pointerup', endLivePhotoDrag);
+  makerMountEl.addEventListener('pointercancel', endLivePhotoDrag);
+
+  makerMountEl.addEventListener(
+    'wheel',
+    (e) => {
+      const photoBox = e.target.closest('[data-live-photo]');
+      if (!photoBox) return;
+      e.preventDefault();
+      const step = e.deltaY < 0 ? 4 : -4;
+      makerState.photoZoom = Math.max(70, Math.min(250, Number(makerState.photoZoom) + step));
+      syncPhotoOffsetControlsOnly();
+    },
+    { passive: false }
+  );
+
+  makerMountEl.addEventListener('dragover', (e) => {
+    if (e.target.closest('[data-live-photo]')) {
+      e.preventDefault();
+    }
+  });
+
+  makerMountEl.addEventListener('drop', (e) => {
+    if (!e.target.closest('[data-live-photo]')) return;
+    e.preventDefault();
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      loadLocalPhotoFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  function bindRange(inputEl, valEl, key, unit) {
+    if (!inputEl) return;
+    inputEl.addEventListener('input', () => {
+      makerState[key] = Number(inputEl.value);
+      if (valEl) valEl.textContent = inputEl.value + unit;
+      renderMakerPreview();
+    });
+  }
+
+  photoWidthEl.addEventListener('input', () => {
+    makerState.photoWidth = Number(photoWidthEl.value);
+    updateWidthCompatUI();
+    renderMakerPreview();
+  });
+
+  widthPresetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      makerState.photoWidth = Number(btn.dataset.width);
+      updateWidthCompatUI();
+      renderMakerPreview();
+    });
+  });
+
+  bindRange(photoHeightEl, photoHeightValEl, 'photoHeight', 'px');
+
+  photoZoomEl.addEventListener('input', () => {
+    makerState.photoZoom = Number(photoZoomEl.value);
+    syncPhotoOffsetControlsOnly();
+  });
+
+  photoXEl.addEventListener('input', () => {
+    makerState.photoPanX = Number(photoXEl.value);
+    syncPhotoOffsetControlsOnly();
+  });
+
+  photoYEl.addEventListener('input', () => {
+    makerState.photoPanY = Number(photoYEl.value);
+    syncPhotoOffsetControlsOnly();
+  });
+
+  bindRange(nameSizeEl, nameSizeValEl, 'nameSize', 'px');
+
+  function bindText(inputEl, key) {
+    if (!inputEl) return;
+    inputEl.addEventListener('input', () => {
+      makerState[key] = inputEl.value;
+      renderMakerPreview();
+    });
+  }
+
+  bindText(orgTitleEl, 'orgTitle');
+  bindText(orgSubEl, 'orgSub');
+  bindText(shieldCharEl, 'shieldChar');
+  bindText(noLabelEl, 'noLabel');
+  bindText(noValueEl, 'noValue');
+  bindText(verTopEl, 'verTop');
+  bindText(verBotEl, 'verBot');
+  bindText(charNameEl, 'charName');
+  bindText(deptBadgeEl, 'deptBadge');
+  bindText(footTopEl, 'footTop');
+  bindText(footBotEl, 'footBot');
+
+  sideStyleEl.addEventListener('change', () => {
+    makerState.sideStyle = sideStyleEl.value;
+    kanjiFieldEl.style.display = makerState.sideStyle === 'kanji-shield' ? 'flex' : 'none';
+    renderMakerPreview();
+  });
+
+  nameFontEl.addEventListener('change', () => {
+    makerState.nameFont = nameFontEl.value;
+    updateNameFontAffiliationUI();
+    renderMakerPreview();
+  });
+
+  function bindCheck(inputEl, key) {
+    if (!inputEl) return;
+    inputEl.addEventListener('change', () => {
+      makerState[key] = inputEl.checked;
+      renderMakerPreview();
+    });
+  }
+
+  bindCheck(optWatermarkEl, 'watermark');
+  bindCheck(optBarcodeEl, 'barcode');
+  bindCheck(optHazardEl, 'hazard');
+  bindCheck(optChipEl, 'chip');
+  bindCheck(optReddotEl, 'reddot');
+
+  function addDetailRow() {
+    makerState.rows.push({ label: 'CUSTOM', value: '내용 입력', hidden: false });
+    renderRowsEditor();
+    renderMakerPreview();
+  }
+
+  if (addRowBottomBtn) {
+    addRowBottomBtn.addEventListener('click', addDetailRow);
+  }
+
+  filenameEl.addEventListener('input', () => {
+    makerState.filenameDirty = true;
+  });
+
+  stageToggleBtn.addEventListener('click', () => {
+    const isDark = makerStageEl.classList.toggle('is-dark-stage');
+    stageToggleBtn.textContent = isDark ? '배경: 어둡게' : '배경: 밝게';
+  });
+
+  /* Maker Export Actions */
+  downloadPngBtn.addEventListener('click', async () => {
+    const liveCard = makerMountEl.querySelector('.capture-card');
+    if (!liveCard) return;
+
+    let outName = filenameEl.value.trim() || makeSafeFilename(makerState.filePrefix, makerState.charName);
+    if (!/\.png$/i.test(outName)) {
+      outName += '.png';
+    }
+
+    downloadPngBtn.disabled = true;
+    downloadLabelEl.textContent = '캡쳐 생성 중...';
+    setElStatus(exportStatusEl, '');
+
+    try {
+      const pngBlob = await renderCardToPngBlob(liveCard);
+      downloadBlob(pngBlob, outName);
+      setElStatus(exportStatusEl, `PNG 저장 완료 (${outName})`);
+    } catch (err) {
+      console.error(err);
+      setElStatus(
+        exportStatusEl,
+        '캡쳐 실패: 외부 URL 이미지가 CORS를 차단했을 수 있습니다. 이미지를 내 컴퓨터에 저장 후 파일 업로드로 넣어주세요.',
+        true
+      );
+    } finally {
+      downloadPngBtn.disabled = false;
+      downloadLabelEl.textContent = 'PNG로 캡쳐 저장';
+    }
+  });
+
+  copyHtmlBtn.addEventListener('click', async () => {
+    const cleanHtml = buildMakerCardHtml(makerState, { forLive: false });
+    try {
+      await navigator.clipboard.writeText(cleanHtml);
+      const isLocalDataImg = String(makerState.photoSrc).startsWith('data:image/') && makerState.photoSrc !== PLACEHOLDER_PHOTO_DATA_URL;
+      setElStatus(
+        exportStatusEl,
+        isLocalDataImg
+          ? 'HTML 복사 완료! (로컬 파일은 base64가 포함되어 코드가 길어지니 외부 사이트 붙여넣기 시 이미지 URL 사용 권장)'
+          : '인라인 HTML 코드가 클립보드에 복사되었습니다.'
+      );
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = cleanHtml;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      setElStatus(exportStatusEl, '인라인 HTML 코드가 복사되었습니다.');
+    }
+  });
+
+  addGalleryBtn.addEventListener('click', () => {
+    let outName = filenameEl.value.trim() || makeSafeFilename(makerState.filePrefix, makerState.charName);
+    if (!/\.png$/i.test(outName)) {
+      outName += '.png';
+    }
+    const agentName = makerState.charName.trim() || '커스텀 요원';
+    const section = document.createElement('section');
+    section.className = 'card-item';
+    section.dataset.agent = agentName;
+    section.dataset.filename = outName;
+    section.innerHTML =
+      buildMakerCardHtml(makerState, { forLive: true }) +
+      `<div class="capture-controls">` +
+      `<button class="capture-btn capture-btn--full js-capture-one" type="button">` +
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+      `<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>` +
+      `<circle cx="12" cy="13" r="4"></circle>` +
+      `</svg>` +
+      `<span class="js-btn-label">${escapeHtml(agentName)} PNG 저장</span>` +
+      `</button>` +
+      `<div class="capture-status js-card-status" aria-live="polite"></div>` +
+      `</div>`;
+
+    cardsGridEl.appendChild(section);
+    bindCardItemCapture(section);
+    updateSummaryCounts();
+    setElStatus(exportStatusEl, `S.A.B.L.E AGENT CARDS 탭에 '${agentName}' 카드가 추가되었습니다.`);
+  });
+
+  let transparentWatermarkDarkUrl = '';
+  let transparentWatermarkLightUrl = '';
+
+  function prepareTransparentWatermarks() {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        if (!w || !h) return;
+
+        const srcCanvas = document.createElement('canvas');
+        srcCanvas.width = w;
+        srcCanvas.height = h;
+        const srcCtx = srcCanvas.getContext('2d');
+        srcCtx.drawImage(img, 0, 0);
+        const srcData = srcCtx.getImageData(0, 0, w, h).data;
+
+        const darkImgData = srcCtx.createImageData(w, h);
+        const lightImgData = srcCtx.createImageData(w, h);
+        const dOut = darkImgData.data;
+        const lOut = lightImgData.data;
+
+        for (let i = 0; i < srcData.length; i += 4) {
+          const lum = (srcData[i] + srcData[i + 1] + srcData[i + 2]) / 3;
+          let alpha = 0;
+          if (lum < 246) {
+            alpha = lum <= 20 ? 255 : Math.round(((246 - lum) / 226) * 255);
+          }
+          dOut[i] = 16;
+          dOut[i + 1] = 28;
+          dOut[i + 2] = 42;
+          dOut[i + 3] = alpha;
+
+          lOut[i] = 232;
+          lOut[i + 1] = 238;
+          lOut[i + 2] = 246;
+          lOut[i + 3] = alpha;
+        }
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = w;
+        outCanvas.height = h;
+        const outCtx = outCanvas.getContext('2d');
+
+        outCtx.putImageData(darkImgData, 0, 0);
+        transparentWatermarkDarkUrl = outCanvas.toDataURL('image/png');
+
+        outCtx.clearRect(0, 0, w, h);
+        outCtx.putImageData(lightImgData, 0, 0);
+        transparentWatermarkLightUrl = outCanvas.toDataURL('image/png');
+
+        renderMakerPreview();
+      } catch (_) {}
+    };
+    img.src = WATERMARK_IMG_URL;
+  }
+
+  syncFormFromState();
+  prepareTransparentWatermarks();
+})();
+</script>
+</body>
+</html>
