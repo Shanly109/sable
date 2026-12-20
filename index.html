@@ -4713,10 +4713,12 @@
           `<img src="${SHIELD_IMG_URL}"${corsAttr(SHIELD_IMG_URL)} alt="VERIFIED" style="display:block;width:32px;height:38px;object-fit:contain;">` +
           `</div>`;
       } else if (st.sideStyle === 'kanji-shield') {
+        const shieldText = String(st.shieldChar || '龍');
+        const shieldFontSize = Array.from(shieldText).length > 1 ? '16px' : '26px';
         iconInner =
           `<div style="display:flex;align-items:center;justify-content:center;width:100%;">` +
           `<div style="position:relative;width:44px;height:54px;background:#d9bd89;clip-path:polygon(0 10%,50% 0,100% 10%,100% 64%,50% 100%,0 64%);">` +
-          `<div style="position:absolute;inset:2px;background:#253e54;clip-path:polygon(0 10%,50% 0,100% 10%,100% 64%,50% 100%,0 64%);display:flex;align-items:center;justify-content:center;padding-bottom:10px;padding-right:1px;box-sizing:border-box;font-family:'Yu Mincho','Noto Serif JP','Noto Serif KR',serif;font-size:24px;color:#e6d2ac;">${escapeHtml(st.shieldChar || '龍')}</div>` +
+          `<div style="position:absolute;inset:2px;background:#253e54;clip-path:polygon(0 10%,50% 0,100% 10%,100% 64%,50% 100%,0 64%);display:flex;align-items:center;justify-content:center;padding-bottom:10px;padding-right:1px;box-sizing:border-box;font-family:'Yu Mincho','Noto Serif JP','Noto Serif KR',serif;font-size:${shieldFontSize};color:#e6d2ac;">${escapeHtml(shieldText)}</div>` +
           `</div>` +
           `</div>`;
       }
